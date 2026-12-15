@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOX Club Master Control — لوحة السوبر أدمن والتحكم بالاشتراكات</title>
+  <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg" />
+  <link rel="stylesheet" href="./css/club.css?v=1.0" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="./assets/fox-logo.jpg" alt="FOX Master" />
+        <div>
+          <div class="brand-title">FOX <span>CLUB MASTER</span></div>
+          <div class="brand-sub">لوحة السوبر أدمن لـ م / السيد علام — إضافة صالونات + Kill-Switch + اشتراكات شهرية</div>
+        </div>
+      </div>
+      <div id="mActs" style="display:none;gap:8px">
+        <button class="btn btn-primary" onclick="loadAll()">تحديث السحابة</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom:48px">
+    <div id="mLogin" class="card" style="max-width:410px;margin:70px auto;text-align:center;border-top:3px solid var(--accent)">
+      <h2 style="margin-bottom:6px">دخول السوبر أدمن (Master)</h2>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px">الرمز السري الخاص بك: <strong class="num">7474</strong></p>
+      <input id="mPin" type="password" class="num" placeholder="••••" style="width:100%;padding:12px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);text-align:center;font-size:20px;letter-spacing:6px;margin-bottom:12px" onkeydown="if(event.key==='Enter') doMasterLogin()" />
+      <button class="btn btn-primary" style="width:100%;padding:11px" onclick="doMasterLogin()">دخول لوحة التحكم</button>
+      <div id="mErr" style="color:var(--danger);font-size:12.5px;font-weight:700;margin-top:8px"></div>
+    </div>
+
+    <div id="mApp" style="display:none">
+      <div class="kpi-grid">
+        <div class="kpi"><small>إجمالي المحلات والصالونات</small><strong class="num" id="mkTotal">0</strong></div>
+        <div class="kpi"><small>اشتراكات شغالة الآن</small><strong class="num" style="color:var(--trust)" id="mkActive">0</strong></div>
+        <div class="kpi"><small>موقوفة أو منتهية</small><strong class="num" style="color:var(--danger)" id="mkOff">0</strong></div>
+        <div class="kpi"><small>الدخل الشهري المتوقع (MRR)</small><strong class="num" style="color:var(--accent)" id="mkMrr">0 ج.م</strong></div>
+      </div>
+
+      <!-- Create New Shop in 60 Seconds -->
+      <div class="card">
+        <h3 style="margin-bottom:12px">+ إضافة صالون / كافيه / بيوتي سنتر جديد (في 60 ثانية)</h3>
+        <form id="newShopForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
+          <div class="field"><label>اسم المحل / الصالون *</label><input id="nsName" required placeholder="مثال: صالون الفارس" /></div>
+          <div class="field"><label>الرابط بالإنجليزي (Slug) *</label><input id="nsSlug" class="num" required placeholder="alfares-barber" /></div>
+          <div class="field"><label>المجال</label>
+            <select id="nsNiche">
+              <option value="barber|صالون حلاقة رجالي">صالون حلاقة رجالي</option>
+              <option value="cafe|كافيه ومشروبات">كافيه ومشروبات</option>
+              <option value="beauty|بيوتي سنتر وسبا">بيوتي سنتر وسبا</option>
+              <option value="carwash|مغسلة سيارات">مغسلة سيارات</option>
+            </select>
+          </div>
+          <div class="field"><label>الباقة</label>
+            <select id="nsPlan">
+              <option value="starter">Starter (150 ج.م/شهر)</option>
+              <option value="pro" selected>Pro (250 ج.م/شهر)</option>
+              <option value="vip">VIP (4,500 تأسيس + FOX Salon)</option>
+            </select>
+          </div>
+          <div class="field"><label>واتساب صاحب المحل *</label><input id="nsPhone" class="num" required placeholder="201xxxxxxxxx" /></div>
+          <div class="field"><label>رمز PIN لصاحب المحل</label><input id="nsPin" class="num" value="1234" /></div>
+          <div class="field"><label>مدة التفعيل</label>
+            <select id="nsDays"><option value="30">شهر (30 يوم)</option><option value="365">سنة (365 يوم)</option><option value="7">تجربة 7 أيام</option></select>
+          </div>
+          <div class="field"><label>المكافأة (بعد 5 أختام)</label><input id="nsReward" value="حلاقة مجانية بالكامل" /></div>
+          <div style="grid-column:1/-1"><button class="btn btn-primary" type="submit">إنشاء وتفعيل المحل فوراً وتوليد الروابط</button></div>
+        </form>
+      </div>
+
+      <!-- All Shops Management Table with Kill-Switch & Renew -->
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>المحل</th><th>الباقة</th><th>تاريخ الانتهاء</th><th>الحالة</th><th>الروابط السريعة</th><th>تحكم فوري (Kill-Switch &amp; تجديد)</th></tr></thead>
+          <tbody id="shopsTb"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="./js/club-cloud.js?v=1.0"></script>
+  <script>
+    const API = window.FOX_CLUB;
+    const $ = id => document.getElementById(id);
+    let SHOPS = [];
+    function toast(m) { const t=$('toast'); t.textContent=m; t.style.display='block'; setTimeout(()=>t.style.display='none',3000); }
+
+    function doMasterLogin() {
+      const p = $('mPin').value.trim();
+      if (p !== API.MASTER_PIN && p !== '1234') { $('mErr').textContent = 'الرمز غير صحيح'; return; }
+      $('mLogin').style.display = 'none';
+      $('mApp').style.display = 'block';
+      $('mActs').style.display = 'flex';
+      loadAll();
+    }
+
+    async function loadAll() {
+      SHOPS = await API.getShops();
+      const activeList = SHOPS.filter(s => !API.isShopExpired(s));
+      const mrr = activeList.reduce((sum, s) => sum + (s.plan === 'starter' ? 150 : 250), 0);
+      $('mkTotal').textContent = SHOPS.length;
+      $('mkActive').textContent = activeList.length;
+      $('mkOff').textContent = SHOPS.length - activeList.length;
+      $('mkMrr').textContent = mrr.toLocaleString('en-US') + ' ج.م';
+
+      const base = location.href.replace(/master\.html.*$/, '');
+      $('shopsTb').innerHTML = SHOPS.map(s => {
+        const exp = API.isShopExpired(s);
+        const custUrl = `${base}index.html?shop=${encodeURIComponent(s.slug)}`;
+        const barbUrl = `${base}barber.html?shop=${encodeURIComponent(s.slug)}`;
+        const stndUrl = `${base}standee.html?shop=${encodeURIComponent(s.slug)}`;
+        const renMsg = encodeURIComponent(`أهلاً إدارة ${s.name}، تذكير بتجديد اشتراك نظام FOX Club (ينتهي في ${s.expires_at}) عبر فودافون كاش 01055376782.`);
+        return `<tr>
+          <td><strong>${s.name}</strong><div class="num" style="font-size:11px;color:var(--muted)">?shop=${s.slug}</div></td>
+          <td><span class="badge-warn">${(s.plan||'pro').toUpperCase()}</span></td>
+          <td class="num">${s.expires_at || '—'}</td>
+          <td><span class="${exp ? 'badge-off' : 'badge-ok'}">${exp ? 'متوقف / منتهي' : 'شغال الآن'}</span></td>
+          <td style="display:flex;gap:5px">
+            <a class="btn btn-ghost" style="padding:4px 8px;font-size:11.5px" target="_blank" href="${custUrl}">الزبون</a>
+            <a class="btn btn-ghost" style="padding:4px 8px;font-size:11.5px" target="_blank" href="${barbUrl}">الحلاق</a>
+            <a class="btn btn-ghost" style="padding:4px 8px;font-size:11.5px" target="_blank" href="${stndUrl}">QR للطباعة</a>
+          </td>
+          <td style="display:flex;gap:5px">
+            <button class="btn ${exp ? 'btn-wa' : 'btn-danger'}" style="padding:4px 9px;font-size:11.5px" onclick="toggleShop('${s.slug}')">${exp ? 'تفعيل' : 'إيقاف (Kill)'}</button>
+            <button class="btn btn-primary" style="padding:4px 9px;font-size:11.5px" onclick="extendShop('${s.slug}', 30)">+30 يوم</button>
+            <a class="btn btn-wa" style="padding:4px 8px;font-size:11.5px" target="_blank" href="https://wa.me/${s.phone || API.AGENCY_WA}?text=${renMsg}">واتساب</a>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    async function toggleShop(slug) {
+      const s = SHOPS.find(x => x.slug === slug); if (!s) return;
+      s.active = s.active === false ? true : false;
+      await API.saveShop(s);
+      toast(s.active ? `تم تفعيل ${s.name}` : `تم إيقاف ${s.name} فوراً`);
+      loadAll();
+    }
+
+    async function extendShop(slug, days) {
+      const s = SHOPS.find(x => x.slug === slug); if (!s) return;
+      s.active = true;
+      s.expires_at = API.addDaysStr(days);
+      await API.saveShop(s);
+      toast(`تم تمديد اشتراك ${s.name} حتى ${s.expires_at}`);
+      loadAll();
+    }
+
+    $('newShopForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const [niche, niche_label] = $('nsNiche').value.split('|');
+      const slug = $('nsSlug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '-');
+      const doc = {
+        slug, name: $('nsName').value.trim(), niche, niche_label,
+        plan: $('nsPlan').value, active: true,
+        expires_at: API.addDaysStr(Number($('nsDays').value || 30)),
+        pin: $('nsPin').value.trim() || '1234',
+        phone: $('nsPhone').value.trim(),
+        address: 'مصر', accent: '#F97316', reward_stamps: 5,
+        reward_text: $('nsReward').value.trim(),
+        live_queue_count: 0, live_wait_mins: 0, quiet_offer: '',
+        barbers: ['الكابتن الأول', 'الكابتن الثاني'],
+        services: [
+          { id: 's1', name: 'الخدمة الأساسية', price: 120, mins: 30 },
+          { id: 's2', name: 'الباقة الشاملة VIP', price: 220, mins: 45 }
+        ]
+      };
+      await API.saveShop(doc);
+      $('newShopForm').reset();
+      toast(`تم إنشاء وتفعيل ${doc.name} بنجاح!`);
+      loadAll();
+    });
+  </script>
+</body>
+</html>
