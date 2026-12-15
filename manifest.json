@@ -1,12 +1,20 @@
 {
-  "name": "FOX Club — كارت الولاء والحجز الذكي",
-  "short_name": "FOX Club",
+  "name": "FOX Barber Club — كارت الولاء وحجز الصالون",
+  "short_name": "FOX Barber",
+  "description": "تطبيق كارت الولاء الديجيتال وحجز مواعيد الحلاقة الفوري بدون انتظار",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#070A10",
-  "theme_color": "#0B0F17",
+  "orientation": "portrait-primary",
+  "background_color": "#09090B",
+  "theme_color": "#09090B",
   "icons": [
-    { "src": "./assets/fox-logo.jpg", "sizes": "192x192", "type": "image/jpeg" },
-    { "src": "./assets/fox-logo.jpg", "sizes": "512x512", "type": "image/jpeg" }
+    { "src": "./assets/fox-logo.jpg", "sizes": "192x192", "type": "image/jpeg", "purpose": "any maskable" },
+    { "src": "./assets/fox-logo.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "كارت الولاء QR", "url": "./index.html#card" },
+    { "name": "حجز ميعاد الآن", "url": "./index.html#book" },
+    { "name": "لوحة الحلاق", "url": "./barber.html" }
   ]
 }
