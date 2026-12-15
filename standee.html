@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استاند QR جاهز للطباعة — FOX Club</title>
+  <link rel="stylesheet" href="./css/club.css?v=1.0" />
+  <style>
+    body { background: #111827; display: flex; flex-direction: column; align-items: center; padding: 24px; }
+    .standee {
+      width: 440px; min-height: 620px; border-radius: 24px; padding: 36px 28px; text-align: center;
+      background: linear-gradient(155deg, #090D16 0%, #141E30 62%, #2B1710 100%);
+      border: 3px solid #F97316; color: #fff; box-shadow: 0 24px 60px rgba(0,0,0,.55);
+    }
+    @media print { .no-print { display: none !important; } body { background: #fff; padding: 0; } .standee { box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <div class="no-print" style="margin-bottom:16px;display:flex;gap:10px">
+    <button class="btn btn-primary" onclick="window.print()">طباعة / حفظ PDF مقاس A5 للمراية</button>
+    <button class="btn btn-ghost" onclick="window.close()">إغلاق</button>
+  </div>
+  <div class="standee">
+    <img src="./assets/fox-logo.jpg" style="width:66px;height:66px;border-radius:14px;border:2px solid #F97316;margin-bottom:14px" />
+    <div style="font-size:12px;color:#FDBA74;font-weight:800;letter-spacing:.08em;margin-bottom:6px">VIP LOYALTY &amp; BOOKING</div>
+    <h1 id="stName" style="font-size:28px;margin-bottom:8px">صالون البرنس VIP</h1>
+    <p id="stSub" style="font-size:14.5px;color:#CBD5E1;margin-bottom:24px">امسح الكود بكاميرا موبايلك واحصل على كارت الولاء وحجز المواعيد بدون انتظار!</p>
+    <div class="qr-box" style="padding:18px;margin-bottom:22px">
+      <img id="stQr" width="220" height="220" alt="QR" />
+    </div>
+    <div id="stReward" style="background:rgba(249,115,22,.2);border:1px solid #F97316;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:800;margin-bottom:18px"></div>
+    <div style="font-size:11.5px;color:#94A3B8">Powered by FOX Agency • 01558565832</div>
+  </div>
+  <script src="./js/club-cloud.js?v=1.0"></script>
+  <script>
+    (async () => {
+      const API = window.FOX_CLUB;
+      const s = await API.getShop(API.getShopSlug());
+      document.getElementById('stName').textContent = s.name;
+      document.getElementById('stReward').textContent = `اجمع ${s.reward_stamps} أختام = ${s.reward_text}`;
+      const link = `${location.origin}${location.pathname.replace('standee.html','index.html')}?shop=${encodeURIComponent(s.slug)}`;
+      document.getElementById('stQr').src = API.qrImgUrl(link, 260);
+    })();
+  </script>
+</body>
+</html>
