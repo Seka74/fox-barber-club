@@ -42,22 +42,20 @@
 
       <!-- Create New Shop in 60 Seconds -->
       <div class="card">
-        <h3 style="margin-bottom:12px">+ إضافة صالون / كافيه / بيوتي سنتر جديد (في 60 ثانية)</h3>
+        <h3 style="margin-bottom:12px">+ إضافة صالون حلاقة / بيوتي سنتر جديد (في 60 ثانية)</h3>
         <form id="newShopForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
-          <div class="field"><label>اسم المحل / الصالون *</label><input id="nsName" required placeholder="مثال: صالون الفارس" /></div>
+          <div class="field"><label>اسم الصالون *</label><input id="nsName" required placeholder="مثال: صالون الفارس" /></div>
           <div class="field"><label>الرابط بالإنجليزي (Slug) *</label><input id="nsSlug" class="num" required placeholder="alfares-barber" /></div>
           <div class="field"><label>المجال</label>
             <select id="nsNiche">
               <option value="barber|صالون حلاقة رجالي">صالون حلاقة رجالي</option>
-              <option value="cafe|كافيه ومشروبات">كافيه ومشروبات</option>
               <option value="beauty|بيوتي سنتر وسبا">بيوتي سنتر وسبا</option>
-              <option value="carwash|مغسلة سيارات">مغسلة سيارات</option>
             </select>
           </div>
           <div class="field"><label>الباقة</label>
             <select id="nsPlan">
-              <option value="basic" selected>Basic — تطبيق الويب الكامل (250 ج.م/شهر أو 2,800 مدى الحياة)</option>
-              <option value="premium">Premium — تطبيق الويب + سيستم FOX Salon (5,500 ج.م)</option>
+              <option value="basic" selected>Basic — تطبيق الويب الكامل (500 ج.م/شهر أو 5,000 ج.م/سنة)</option>
+              <option value="premium">Premium — تطبيق الويب + سيستم FOX Salon</option>
             </select>
           </div>
           <div class="field"><label>واتساب صاحب المحل *</label><input id="nsPhone" class="num" required placeholder="201xxxxxxxxx" /></div>
@@ -81,7 +79,7 @@
   </main>
 
   <div class="toast" id="toast"></div>
-  <script src="./js/club-cloud.js?v=3.0"></script>
+  <script src="./js/club-cloud.js?v=4.0"></script>
   <script>
     const API = window.FOX_CLUB;
     const $ = id => document.getElementById(id);
