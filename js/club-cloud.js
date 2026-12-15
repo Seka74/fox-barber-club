@@ -51,7 +51,7 @@
       phone: '201558565832',
       address: 'مدينة نصر — شارع مصطفى النحاس، القاهرة',
       google_maps_url: 'https://maps.google.com/?q=Cairo+Barber+Shop',
-      accent: '#D4AF37',
+      accent: '#C6A46C',
       open_hour: 12,
       close_hour: 24,
       off_day: -1,
@@ -80,37 +80,6 @@
         { id: 'p3', name: 'باودر فوليوم وتكثيف فوري', price: 160, desc: 'مناسب لقصّات الـ Fade والـ Crop' }
       ],
       daily_stats: { date: new Date().toISOString().slice(0, 10), revenue: 0, cuts: 0, by_barber: {} }
-    },
-    {
-      slug: 'roast-cafe',
-      name: 'روست كافيه — Roast Specialty',
-      niche: 'cafe',
-      niche_label: 'كافيه ومشروبات مختصة',
-      plan: 'basic',
-      active: true,
-      expires_at: addDaysStr(180),
-      pin: '1234',
-      phone: '201558565832',
-      address: 'المعادي — شارع 9، القاهرة',
-      google_maps_url: 'https://maps.google.com/?q=Maadi+Cafe',
-      accent: '#EA580C',
-      open_hour: 9,
-      close_hour: 24,
-      off_day: -1,
-      reward_stamps: 5,
-      reward_text: 'مشروب سبشيالتي مجاني من اختيارك',
-      quiet_offer: 'أهدى ساعة في الكافيه دلوقتي — خصم 20% على أي أيس لاتيه!',
-      chairs: [
-        { id: 'ch1', name: 'بار #1', barber: 'باريستا عمر', specialty: 'قهوة مختصة V60', status: 'free', waiting_walkins: 0 },
-        { id: 'ch2', name: 'بار #2', barber: 'باريستا مازن', specialty: 'إسبريسو وأيس لاتيه', status: 'free', waiting_walkins: 0 }
-      ],
-      services: [
-        { id: 'c1', name: 'حجز ترابيزة عمل هادئة + قهوة مختصة', price: 95, mins: 60 },
-        { id: 'c2', name: 'باقة الأصحاب (4 مشروبات + 2 حلى)', price: 380, mins: 60 }
-      ],
-      addons: [{ id: 'ca1', name: 'شوت إسبريسو إضافي', price: 25 }],
-      products: [{ id: 'cp1', name: 'بن مختص 250 جم', price: 290, desc: 'تحميص طازج يومياً' }],
-      daily_stats: { date: new Date().toISOString().slice(0, 10), revenue: 0, cuts: 0, by_barber: {} }
     }
   ];
 
@@ -121,9 +90,12 @@
       : (s.barbers || ['كابتن أحمد', 'كابتن يوسف', 'كابتن كريم']).map((b, i) => ({
           id: 'ch' + (i + 1), name: `كرسي #${i + 1}`, barber: b, specialty: 'حلاقة وعناية', status: i === 0 && (s.live_queue_count || 0) > 0 ? 'busy' : 'free', waiting_walkins: 0
         }));
+    const rawAcc = s.accent || '#C6A46C';
+    const calmAcc = (rawAcc === '#F97316' || rawAcc === '#D4AF37' || rawAcc === '#EA580C') ? '#C6A46C' : rawAcc;
     return {
       ...seed,
       ...s,
+      accent: calmAcc,
       chairs,
       services: Array.isArray(s.services) && s.services.length ? s.services : seed.services,
       addons: Array.isArray(s.addons) ? s.addons : seed.addons,
