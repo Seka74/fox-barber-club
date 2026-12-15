@@ -1,0 +1,168 @@
+/* ==========================================================================
+   FOX Loyalty & Booking Club — Multi-Tenant SaaS Design System (Dark Default)
+   Typography: Alexandria + IBM Plex Sans Arabic + Plus Jakarta Sans
+   Zero Emojis • Responsive Mobile PWA + Desktop Dashboard
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+  --bg: #F6F7F9;
+  --surface: #FFFFFF;
+  --surface-2: #F1F4F8;
+  --header-bg: #0B0F17;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --text: #0F172A;
+  --muted: #475569;
+  --accent: #EA580C;
+  --accent-hover: #C2410C;
+  --accent-soft: rgba(234,88,12,.12);
+  --trust: #059669;
+  --trust-soft: rgba(5,150,105,.14);
+  --danger: #DC2626;
+  --wa: #15803D;
+  --shadow: 0 8px 24px rgba(15,23,42,.08);
+}
+
+[data-theme="dark"] {
+  --bg: #070A10;
+  --surface: #101623;
+  --surface-2: #161F30;
+  --header-bg: #0A0E17;
+  --border: #1E293B;
+  --border-strong: #334155;
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  --accent: #F97316;
+  --accent-hover: #EA580C;
+  --accent-soft: rgba(249,115,22,.16);
+  --trust: #10B981;
+  --trust-soft: rgba(16,185,129,.16);
+  --shadow: 0 12px 34px rgba(0,0,0,.45);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+  -webkit-font-smoothing: antialiased; min-height: 100vh;
+}
+h1, h2, h3, h4, .brand-title { font-family: 'Alexandria', 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.015em; }
+.num { font-family: 'Plus Jakarta Sans', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: embed; }
+.ic { width: 16px; height: 16px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+.container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+.container-sm { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+
+/* Header */
+.topbar { position: sticky; top: 0; z-index: 60; background: var(--header-bg); color: #F8FAFC; border-bottom: 1px solid rgba(255,255,255,.08); }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+.brand img { width: 38px; height: 38px; border-radius: 9px; border: 1px solid rgba(255,255,255,.16); object-fit: cover; }
+.brand-title { font-size: 17.5px; font-weight: 800; line-height: 1.1; }
+.brand-sub { font-size: 11px; color: #94A3B8; }
+
+/* Live Chair Status Banner */
+.chair-banner {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; margin: 16px 0; display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 10px; box-shadow: var(--shadow);
+}
+.pulse-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--trust); display: inline-block; box-shadow: 0 0 0 4px var(--trust-soft); }
+.pulse-dot.busy { background: #F59E0B; box-shadow: 0 0 0 4px rgba(245,158,11,.2); }
+
+/* Tabs */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+.tab-btn {
+  flex: 1; min-width: 120px; padding: 10px 14px; border-radius: 10px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--muted);
+  font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: all .15s;
+}
+.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* 3D Glossy Digital Loyalty Card */
+.loyalty-card {
+  position: relative; overflow: hidden; border-radius: 20px; padding: 24px;
+  background: linear-gradient(135deg, #0D1321 0%, #162238 58%, #2E1910 100%);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 55%, rgba(255,255,255,.15));
+  color: #fff; box-shadow: 0 22px 50px rgba(0,0,0,.45), 0 0 36px color-mix(in srgb, var(--accent) 18%, transparent);
+  margin-bottom: 18px;
+}
+.loyalty-card::after {
+  content: ""; position: absolute; top: -40%; left: -30%; width: 60%; height: 180%;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.07) 50%, transparent 65%);
+  pointer-events: none;
+}
+.stamps-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); gap: 10px; margin: 18px 0; }
+.stamp-slot {
+  aspect-ratio: 1 / 1; max-width: 64px; margin: 0 auto; width: 100%; border-radius: 50%;
+  border: 2px dashed rgba(255,255,255,.25); background: rgba(255,255,255,.04);
+  display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.35);
+  transition: all .2s;
+}
+.stamp-slot.filled {
+  border-style: solid; border-color: var(--accent); background: var(--accent);
+  color: #fff; box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.qr-box {
+  background: #fff; padding: 12px; border-radius: 14px; display: inline-flex; flex-direction: column;
+  align-items: center; gap: 6px; color: #0F172A;
+}
+
+/* Panels & Cards */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; }
+.kpi small { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+.kpi strong { display: block; font-size: 24px; font-weight: 800; margin-top: 3px; }
+
+/* Form & Slots */
+.field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.field label { font-size: 12.5px; font-weight: 700; }
+.field input, .field select, .field textarea {
+  width: 100%; padding: 10px 12px; border-radius: 9px;
+  border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text);
+  font-family: inherit; font-size: 13.5px; outline: none;
+}
+.field input:focus, .field select:focus { border-color: var(--accent); }
+
+.slots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 10px 0 14px; }
+.slot-btn {
+  padding: 9px 6px; border-radius: 8px; border: 1px solid var(--border-strong);
+  background: var(--surface-2); color: var(--text); font-family: 'Plus Jakarta Sans', monospace;
+  font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: center;
+}
+.slot-btn.selected { background: var(--accent); border-color: var(--accent); color: #fff; }
+.slot-btn:disabled { opacity: 0.35; text-decoration: line-through; cursor: not-allowed; }
+
+.svc-pick {
+  display: flex; justify-content: space-between; align-items: center; padding: 11px 14px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2);
+  margin-bottom: 8px; cursor: pointer; transition: all .15s;
+}
+.svc-pick.selected { border-color: var(--accent); background: var(--accent-soft); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 15px; border-radius: 9px; font-size: 13px; font-weight: 700;
+  font-family: inherit; cursor: pointer; text-decoration: none; border: 1px solid transparent; transition: all .15s;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--border-strong); }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-danger { background: rgba(220,38,38,.14); color: #F87171; border-color: rgba(220,38,38,.35); }
+
+.tbl-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 11px 13px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+th { background: var(--surface-2); color: var(--muted); font-size: 12px; }
+.badge-ok { background: var(--trust-soft); color: var(--trust); padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 700; }
+.badge-warn { background: var(--accent-soft); color: var(--accent); padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 700; }
+.badge-off { background: rgba(220,38,38,.16); color: #F87171; padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 700; }
+
+.toast {
+  position: fixed; bottom: 20px; left: 20px; z-index: 200; background: #0E1117; color: #fff;
+  padding: 11px 18px; border-radius: 9px; border-right: 3px solid var(--accent);
+  font-size: 13px; font-weight: 700; box-shadow: 0 12px 30px rgba(0,0,0,.45); display: none;
+}
