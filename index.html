@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#09090B" />
+  <meta name="theme-color" content="#0D0F12" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>FOX Barber Club | تطبيق كارت الولاء وحجز الصالون</title>
+  <title>FOX Barber Pro | تطبيق حجز الصالون وكارت الولاء</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./assets/fox-logo.jpg" />
   <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg" />
-  <link rel="stylesheet" href="./css/barber-app.css?v=3.0" />
+  <link rel="stylesheet" href="./css/barber-app.css?v=4.0" />
 </head>
 <body>
   <!-- Subtle Floating Barbershop Background Icons (Clippers, Scissors, Razor, Pole) -->
@@ -54,15 +54,15 @@
         </button>
       </nav>
 
-      <div style="display:flex;gap:7px;align-items:center">
+      <div class="header-actions">
         <button class="btn-install pwa-install-trigger" type="button" onclick="FOX_INSTALL_PWA()">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>تثبيت التطبيق</span>
+          <span>تثبيت</span>
         </button>
-        <button class="btn btn-ghost" style="padding:7px 10px" id="themeBtn" type="button" title="تبديل المظهر">
+        <button class="btn btn-ghost" style="min-height:36px;padding:6px 9px" id="themeBtn" type="button" title="تبديل المظهر">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/></svg>
         </button>
-        <a class="btn btn-ghost" style="padding:7px 11px;font-size:12px" id="barberLink" href="./barber.html">تطبيق الحلاق</a>
+        <a class="btn btn-ghost hide-mob" style="min-height:36px;padding:6px 12px;font-size:12px" id="barberLink" href="./barber.html">تطبيق الحلاق</a>
       </div>
     </div>
   </header>
@@ -307,13 +307,8 @@
       </section>
 
       <!-- Footer -->
-      <div style="text-align:center;margin-top:26px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)">
-        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px">
-          <a class="btn btn-ghost" style="padding:4px 10px;font-size:11.5px" href="./index.html?shop=el-prince-barber">ديمو صالون البرنس</a>
-          <a class="btn btn-ghost" style="padding:4px 10px;font-size:11.5px" href="./index.html?shop=roast-cafe">ديمو كافيه</a>
-          <a class="btn btn-ghost" style="padding:4px 10px;font-size:11.5px" href="./master.html">لوحة السوبر أدمن</a>
-        </div>
-        Powered by <a href="https://seka74.github.io/fox-agency/" target="_blank" style="color:var(--gold-bright);font-weight:800;text-decoration:none">FOX Agency</a> • لطلب التطبيق لصالونك: <strong class="num">01558565832</strong>
+      <div style="text-align:center;margin-top:24px;padding:16px 0 8px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)">
+        Powered by <a href="https://seka74.github.io/fox-agency/" target="_blank" style="color:var(--gold-bright);font-weight:700;text-decoration:none">FOX Agency</a> • <strong class="num">01558565832</strong>
       </div>
     </div>
   </main>
@@ -367,8 +362,8 @@
   </div>
 
   <div class="toast" id="toast"></div>
-  <script src="./js/pwa-install.js?v=3.0"></script>
-  <script src="./js/club-cloud.js?v=3.0"></script>
-  <script src="./js/customer.js?v=3.0"></script>
+  <script src="./js/pwa-install.js?v=4.0"></script>
+  <script src="./js/club-cloud.js?v=4.0"></script>
+  <script src="./js/customer.js?v=4.0"></script>
 </body>
 </html>
