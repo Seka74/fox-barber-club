@@ -5,135 +5,285 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0D0F12" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>تطبيق إدارة الصالون — FOX Barber Pro</title>
+  <title>إدارة الصالون — FOX Barber Pro</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./assets/fox-logo.jpg" />
   <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg" />
-  <link rel="stylesheet" href="./css/barber-app.css?v=4.0" />
+  <link rel="stylesheet" href="./css/barber-app.css?v=4.1" />
+  <style>
+    /* Luxury Barber Pro Dashboard Refinements */
+    .login-shell {
+      max-width: 420px; margin: 40px auto; border-radius: 22px; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border-strong); box-shadow: var(--shadow);
+    }
+    .login-cover {
+      position: relative; height: 145px; display: flex; align-items: flex-end; padding: 18px 22px;
+      background: #0D0F12; overflow: hidden;
+    }
+    .login-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.38) saturate(0.85); }
+    .login-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--surface) 4%, transparent 100%); }
+    .login-body { padding: 20px 24px 26px; text-align: center; }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 15px 16px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow);
+    }
+    .kpi-ico {
+      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--gold-soft); color: var(--gold-bright); border: 1px solid rgba(198,164,108,0.26);
+    }
+    .kpi-ico.green { background: var(--trust-soft); color: var(--trust); border-color: rgba(52,211,153,0.28); }
+    .kpi-card small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .kpi-card strong { display: block; font-size: 20px; font-weight: 700; line-height: 1.25; margin-top: 2px; }
+
+    .chair-pro {
+      background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 16px; display: flex; flex-direction: column; gap: 12px; transition: all .18s;
+    }
+    .chair-pro.free { border-color: rgba(52,211,153,0.38); background: linear-gradient(180deg, rgba(52,211,153,0.08), var(--surface-2)); }
+    .chair-pro.busy { border-color: rgba(198,164,108,0.45); background: linear-gradient(180deg, rgba(198,164,108,0.10), var(--surface-2)); }
+    .chair-top { display: flex; align-items: center; gap: 11px; }
+    .chair-ava {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      background: var(--surface); border: 1.5px solid var(--gold); color: var(--gold-bright);
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px;
+    }
+    .chair-meta { flex: 1; min-width: 0; }
+    .chair-meta strong { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chair-meta span { font-size: 12px; color: var(--muted); }
+    .chair-stats {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 11px; border-radius: 10px; background: rgba(0,0,0,0.22); font-size: 12.5px;
+    }
+    .chair-actions { display: grid; grid-template-columns: 1fr auto; gap: 7px; }
+
+    .crud-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 11px 13px; border-radius: 12px; background: var(--surface-2);
+      border: 1px solid var(--border); margin-bottom: 8px;
+    }
+    .quick-strip {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;
+    }
+    .quick-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+      background: rgba(13,15,18,0.72); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.14); color: #F3F4F6;
+      text-decoration: none; font-size: 12px; font-weight: 600; transition: border-color .15s;
+    }
+    .quick-pill:hover { border-color: var(--gold); color: var(--gold-bright); }
+    .stamp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) {
+      .stamp-grid { grid-template-columns: 1fr; }
+      .chair-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <!-- Subtle Floating Barbershop Background Icons -->
   <div class="barber-float-bg" aria-hidden="true">
-    <svg class="bf-ico" style="top:10%;right:5%;width:105px;height:105px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg>
-    <svg class="bf-ico" style="bottom:14%;left:6%;width:115px;height:115px;animation-delay:-7s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="7" y="2" width="10" height="5" rx="1"/><path d="M8 7h8l1 12a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3L8 7z"/></svg>
+    <svg class="bf-ico" style="top:10%;right:5%;width:100px;height:100px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg>
+    <svg class="bf-ico" style="bottom:14%;left:6%;width:105px;height:105px;animation-delay:-7s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="7" y="2" width="10" height="5" rx="1"/><path d="M8 7h8l1 12a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3L8 7z"/></svg>
   </div>
 
+  <!-- TOP APP BAR -->
   <header class="app-header">
     <div class="app-wrap header-inner">
       <div class="brand">
         <div class="brand-emblem">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg>
         </div>
         <div>
           <div class="brand-title" id="bShopName">تطبيق إدارة الصالون</div>
-          <div class="brand-sub">تحكم كامل في الكراسي والخدمات والحجوزات والـ QR</div>
+          <div class="brand-sub">لوحة تحكم صاحب الصالون والحلاقين</div>
         </div>
       </div>
 
       <nav class="desk-nav" id="bDeskNav" style="display:none">
-        <button class="dnav-btn active" data-tab="stamp" onclick="goTab('stamp')">الكراسي وQR</button>
-        <button class="dnav-btn" data-tab="books" onclick="goTab('books')">الحجوزات وSkip</button>
-        <button class="dnav-btn" data-tab="manage" onclick="goTab('manage')">إدارة الكراسي والخدمات</button>
-        <button class="dnav-btn" data-tab="radar" onclick="goTab('radar')">الرادار و200 ج.م</button>
+        <button class="dnav-btn active" data-tab="stamp" onclick="goTab('stamp')">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          الكراسي وQR
+        </button>
+        <button class="dnav-btn" data-tab="books" onclick="goTab('books')">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          الحجوزات وSkip
+        </button>
+        <button class="dnav-btn" data-tab="manage" onclick="goTab('manage')">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+          الإدارة والأسعار
+        </button>
+        <button class="dnav-btn" data-tab="radar" onclick="goTab('radar')">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          الرادار و200 ج.م
+        </button>
       </nav>
 
       <div class="header-actions">
-        <button class="btn-install pwa-install-trigger" type="button" onclick="FOX_INSTALL_PWA()">تثبيت</button>
-        <a class="btn btn-ghost hide-mob" style="min-height:36px;padding:6px 11px;font-size:12px" id="btnStandee" href="./standee.html" target="_blank">استاند QR</a>
-        <a class="btn btn-ghost hide-mob" style="min-height:36px;padding:6px 11px;font-size:12px" id="btnTv" href="./tv.html" target="_blank">شاشة TV</a>
+        <button class="btn-install pwa-install-trigger" type="button" onclick="FOX_INSTALL_PWA()">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>تثبيت</span>
+        </button>
+        <button class="btn btn-ghost" style="min-height:36px;padding:6px 9px" id="themeBtn" type="button" title="تبديل المظهر" onclick="toggleTheme()">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
   <main class="app-wrap">
-    <div class="install-banner" id="installBanner">
-      <div>
-        <strong style="font-size:13.5px;display:block">ثبّت تطبيق إدارة الصالون على موبايلك أو جهاز الكاشير</strong>
-        <span style="font-size:11.5px;color:var(--muted)">أيقونة مستقلة لختم الكروت والتحكم في الكراسي والحجوزات فوراً</span>
+    <!-- LUXURY PIN LOGIN -->
+    <div id="loginBox" class="login-shell">
+      <div class="login-cover">
+        <img src="./assets/barber-hero.jpg" alt="Salon Management" />
+        <div style="position:relative;z-index:2;display:flex;align-items:center;gap:11px">
+          <div class="brand-emblem" style="width:42px;height:42px">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg>
+          </div>
+          <div style="color:#fff">
+            <div style="font-size:11px;color:var(--gold-bright);font-weight:700">SALON OWNER PORTAL</div>
+            <h2 style="font-size:19px" id="loginShopTitle">دخول صاحب الصالون</h2>
+          </div>
+        </div>
       </div>
-      <button class="btn-install" type="button" onclick="FOX_INSTALL_PWA()">تثبيت الآن</button>
+      <div class="login-body">
+        <p class="sec-sub" style="margin-bottom:16px">أدخل الرمز السري للوصول إلى الكراسي والحجوزات (الديمو: <strong class="num" style="color:var(--gold-bright)">1234</strong>)</p>
+        <div class="field" style="margin-bottom:14px">
+          <input id="pinInp" type="password" inputmode="numeric" class="num" placeholder="••••" style="text-align:center;font-size:22px;letter-spacing:8px;min-height:50px" onkeydown="if(event.key==='Enter') doLogin()" />
+        </div>
+        <button class="btn btn-gold" style="width:100%;min-height:46px;font-size:15px" onclick="doLogin()">تسجيل الدخول</button>
+        <div id="pinErr" style="color:var(--danger);font-size:12.5px;font-weight:700;margin-top:10px"></div>
+      </div>
     </div>
 
-    <!-- PIN Login -->
-    <div id="loginBox" class="card" style="max-width:410px;margin:48px auto;text-align:center;border-top:3px solid var(--gold)">
-      <h2 style="margin-bottom:6px">دخول صاحب الصالون / الحلاق</h2>
-      <p class="sec-sub">الرمز السري للديمو: <strong class="num" style="color:var(--gold-bright)">1234</strong></p>
-      <input id="pinInp" type="password" class="num" placeholder="••••" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);text-align:center;font-size:20px;letter-spacing:6px;margin-bottom:12px" onkeydown="if(event.key==='Enter') doLogin()" />
-      <button class="btn btn-gold" style="width:100%;padding:12px" onclick="doLogin()">تسجيل الدخول</button>
-      <div id="pinErr" style="color:var(--danger);font-size:12.5px;font-weight:700;margin-top:8px"></div>
-    </div>
+    <!-- DASHBOARD -->
+    <div id="dashApp" style="display:none">
+      <!-- Luxury Salon Hero Banner (Matching Customer App!) -->
+      <section class="barber-hero" style="min-height:175px;margin-bottom:16px">
+        <img class="hero-bg" src="./assets/barber-hero.jpg" alt="Salon Interior" />
+        <div class="hero-content">
+          <div>
+            <div class="status-chip">
+              <span class="pulse-dot"></span>
+              <span>متصل بالسحابة — تحديث لحظي لتطبيق الزبون</span>
+            </div>
+            <h1 id="heroDashName" style="font-size:clamp(20px,2.8vw,28px);margin-bottom:3px">إدارة صالون البرنس VIP</h1>
+            <div class="quick-strip">
+              <a class="quick-pill" id="btnCustomer" href="./index.html" target="_blank">
+                <svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                صفحة الزبون
+              </a>
+              <a class="quick-pill" id="btnTv" href="./tv.html" target="_blank">
+                <svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+                شاشة TV
+              </a>
+              <a class="quick-pill" id="btnStandee" href="./standee.html" target="_blank">
+                <svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                استاند المراية QR
+              </a>
+            </div>
+          </div>
+          <button class="btn btn-gold" onclick="refreshAll()" style="min-height:38px;padding:7px 14px;font-size:12.5px">تحديث البيانات</button>
+        </div>
+      </section>
 
-    <!-- Dashboard -->
-    <div id="dashApp" style="display:none;padding-top:14px">
+      <!-- KPI Cards with Crisp Icons -->
       <div class="kpi-grid">
-        <div class="kpi"><small>الزباين المسجلين</small><strong class="num" id="kMembers">0</strong></div>
-        <div class="kpi"><small>حجوزات اليوم النشطة</small><strong class="num" style="color:var(--gold-bright)" id="kBooks">0</strong></div>
-        <div class="kpi"><small>إيراد اليوم المسجّل</small><strong class="num" style="color:var(--trust)" id="kRev">0 ج.م</strong></div>
-        <div class="kpi"><small>انتهاء اشتراكك</small><strong class="num" style="font-size:16px" id="kExp">—</strong></div>
+        <div class="kpi-card">
+          <div class="kpi-ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div><small>الزباين المسجلين</small><strong class="num" id="kMembers">0</strong></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <div><small>حجوزات اليوم النشطة</small><strong class="num" style="color:var(--gold-bright)" id="kBooks">0</strong></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-ico green"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <div><small>إيراد اليوم المسجّل</small><strong class="num" style="color:var(--trust)" id="kRev">0 ج.م</strong></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div><small>انتهاء الاشتراك</small><strong class="num" style="font-size:15px" id="kExp">—</strong></div>
+        </div>
       </div>
 
       <!-- TAB 1: LIVE CHAIR BOARD + WALK-INS + QR STAMP -->
       <section id="p-stamp">
         <div class="card">
-          <h3 class="sec-title">لوحة الكراسي الحية (مزامنة فورية للزباين وشاشة TV)</h3>
-          <p class="sec-sub">غيّر حالة كل كرسي أو أضف زبون داخل المحل (Walk-In) ليعرف الزبون أونلاين بالظبط قدامه كام واحد!</p>
+          <h3 class="sec-title">
+            <svg class="ic" style="color:var(--gold)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg>
+            لوحة الكراسي الحية (مزامنة فورية للزباين وشاشة TV)
+          </h3>
+          <p class="sec-sub">غيّر حالة كل كرسي بضغطة أو أضف زبون داخل المحل (Walk-In) عشان الزبون أونلاين يعرف بالظبط قدامه كام واحد.</p>
           <div class="chair-grid" id="chairBoard"></div>
         </div>
 
         <div class="card">
-          <h3 class="sec-title">ختم كارت الزبون (محمي ضد النصب 12 ساعة)</h3>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0">
-            <div class="field"><label>الحلاق المنفذ</label><select id="stBarber"></select></div>
-            <div class="field"><label>رقم موبايل الزبون (أو امسح QR)</label><input id="stPhone" class="num" placeholder="01xxxxxxxxx" /></div>
+          <h3 class="sec-title">
+            <svg class="ic" style="color:var(--gold)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            ختم كارت الزبون (محمي ضد النصب 12 ساعة)
+          </h3>
+          <p class="sec-sub">اختر الحلاق واكتب رقم الزبون أو امسح كود الـ QR الخاص به لإضافة ختم فوري.</p>
+          <div class="stamp-grid">
+            <div class="field"><label>الحلاق المنفّذ</label><select id="stBarber"></select></div>
+            <div class="field"><label>رقم موبايل الزبون (أو امسح QR)</label><input id="stPhone" class="num" placeholder="01xxxxxxxxx" maxlength="11" /></div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
             <button class="btn btn-gold" onclick="doStamp()">إضافة 1 ختم للزبون</button>
             <button class="btn btn-wa" onclick="doRedeem()">صرف المكافأة المجانية</button>
             <button class="btn btn-ghost" onclick="startQrCam()">فتح كاميرا ماسح QR</button>
           </div>
-          <video id="qrVideo" style="display:none;width:100%;max-width:340px;border-radius:12px;border:2px solid var(--gold);margin-top:10px" playsinline></video>
-          <div id="stFeedback" style="font-size:13px;font-weight:700;margin-top:10px"></div>
+          <video id="qrVideo" playsinline style="display:none;width:100%;max-width:340px;border-radius:14px;margin-top:12px;border:1.5px solid var(--gold)"></video>
+          <div id="stFeedback" style="margin-top:10px;font-size:13px;font-weight:700"></div>
         </div>
       </section>
 
-      <!-- TAB 2: BOOKINGS + SMART SKIP & SHIFT + DAILY REVENUE BY BARBER -->
+      <!-- TAB 2: BOOKINGS + SMART SKIP TIME-SHIFT + DAILY REVENUE -->
       <section id="p-books" style="display:none">
         <div id="shiftNotifyBox" class="card" style="display:none;border-color:var(--trust);background:var(--trust-soft)"></div>
-        <div class="card" style="margin-bottom:14px">
-          <h3 class="sec-title">ملخص شغل وإيراد اليوم لكل حلاق</h3>
-          <div id="barberRevRow" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:13px"></div>
+
+        <div class="card">
+          <h3 class="sec-title">تقرير إيراد اليوم لكل حلاق</h3>
+          <div id="barberRevRow" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:13px"></div>
         </div>
+
         <div class="tbl-wrap">
           <table>
-            <thead><tr><th>الكود</th><th>الزبون</th><th>الموبايل</th><th>الخدمة</th><th>الحلاق</th><th>الميعاد</th><th>الحالة</th><th>إجراء سريع (تم / Skip ترحيل)</th></tr></thead>
+            <thead>
+              <tr><th>الكود</th><th>العميل</th><th>واتساب</th><th>الخدمة والإضافات</th><th>الحلاق</th><th>الميعاد</th><th>الحالة</th><th>إجراءات سريعة</th></tr>
+            </thead>
             <tbody id="booksTb"></tbody>
           </table>
         </div>
       </section>
 
-      <!-- TAB 3: FULL OWNER CRUD (CHAIRS, BARBERS, SERVICES, ADDONS, PRODUCTS, HOURS & BRANDING) -->
+      <!-- TAB 3: FULL OWNER CRUD (CHAIRS, BARBERS, SERVICES & SHOP BRANDING) -->
       <section id="p-manage" style="display:none">
         <div class="grid-2">
           <!-- Chairs & Barbers CRUD -->
           <div class="card">
-            <h3 class="sec-title">إدارة الكراسي والحلاقين (إضافة / تعديل / حذف)</h3>
-            <form id="addChairForm" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
-              <input id="ncName" placeholder="اسم الكرسي (مثال: كرسي #4)" required style="padding:9px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-family:inherit" />
-              <input id="ncBarber" placeholder="اسم الحلاق *" required style="padding:9px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-family:inherit" />
-              <input id="ncSpec" placeholder="التخصص (Fade / دقن / عرسان)" style="grid-column:1/-1;padding:9px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-family:inherit" />
-              <button class="btn btn-gold" style="grid-column:1/-1" type="submit">+ إضافة كرسي وحلاق</button>
+            <h3 class="sec-title">إدارة الكراسي والحلاقين</h3>
+            <p class="sec-sub">أضف أو عدّل أو احذف أي كرسي وحلاق — يتحدث فوراً في تطبيق الزبون.</p>
+            <form id="addChairForm" style="margin-bottom:14px">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+                <div class="field" style="margin-bottom:0"><input id="ncName" placeholder="اسم الكرسي (كرسي #4)" required /></div>
+                <div class="field" style="margin-bottom:0"><input id="ncBarber" placeholder="اسم الحلاق *" required /></div>
+              </div>
+              <div class="field" style="margin-bottom:8px"><input id="ncSpec" placeholder="التخصص (Fade / دقن / عرسان)" /></div>
+              <button class="btn btn-gold" style="width:100%" type="submit">+ إضافة كرسي وحلاق</button>
             </form>
             <div id="chairsCrudList"></div>
           </div>
 
           <!-- Services & Prices CRUD -->
           <div class="card">
-            <h3 class="sec-title">إدارة الخدمات والأسعار (إضافة / تعديل / حذف)</h3>
-            <form id="addSvcForm" style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-bottom:12px">
-              <input id="nsvName" placeholder="اسم الخدمة *" required style="padding:9px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-family:inherit" />
-              <input id="nsvPrice" type="number" placeholder="السعر" required style="padding:9px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-family:inherit" />
-              <input id="nsvMins" type="number" placeholder="دقائق" value="30" style="padding:9px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-family:inherit" />
-              <button class="btn btn-gold" style="grid-column:1/-1" type="submit">+ إضافة خدمة جديدة</button>
+            <h3 class="sec-title">إدارة الخدمات والأسعار</h3>
+            <p class="sec-sub">تحكّم في قائمة الخدمات والباقات وأسعارها ومدة كل خدمة.</p>
+            <form id="addSvcForm" style="margin-bottom:14px">
+              <div class="field" style="margin-bottom:8px"><input id="nsvName" placeholder="اسم الخدمة أو الباقة *" required /></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+                <div class="field" style="margin-bottom:0"><input id="nsvPrice" type="number" placeholder="السعر (ج.م)" required /></div>
+                <div class="field" style="margin-bottom:0"><input id="nsvMins" type="number" placeholder="المدة بالدقائق" value="30" /></div>
+              </div>
+              <button class="btn btn-gold" style="width:100%" type="submit">+ إضافة خدمة جديدة</button>
             </form>
             <div id="svcsCrudList"></div>
           </div>
@@ -142,7 +292,7 @@
         <!-- Shop Branding, Hours, Off-Day & Theme Settings -->
         <div class="card">
           <h3 class="sec-title">إعدادات الصالون ومواعيد العمل والهوية</h3>
-          <form id="shopSettingsForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px">
+          <form id="shopSettingsForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px">
             <div class="field"><label>اسم الصالون</label><input id="setShopName" /></div>
             <div class="field"><label>العنوان</label><input id="setAddr" /></div>
             <div class="field"><label>واتساب الصالون</label><input id="setPhone" class="num" /></div>
@@ -171,8 +321,7 @@
 
       <!-- TAB 4: WIN-BACK RADAR, HAIRCUT MEMORY, AUDIT LOG & 200 EGP BARBER REFERRAL -->
       <section id="p-radar" style="display:none">
-        <!-- 200 EGP Cash Referral Card for Barber -->
-        <div class="card" style="border-color:var(--gold);background:var(--gold-soft)">
+        <div class="card" style="border-color:rgba(198,164,108,0.4);background:var(--gold-soft)">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
             <div>
               <h3 class="sec-title" style="color:var(--gold-bright)">اكسب 200 ج.م كاش فوري على كل حلاق زميلك!</h3>
@@ -184,13 +333,13 @@
 
         <div class="card">
           <h3 class="sec-title">رسالة «الصالون فاضي دلوقتي» (تظهر لكل الزباين)</h3>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-            <input id="quietOfferInp" style="flex:1;min-width:220px;padding:10px;border-radius:9px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-family:inherit" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <div class="field" style="flex:1;min-width:220px;margin-bottom:0"><input id="quietOfferInp" placeholder="اكتب عرض سريع للساعات الهادية..." /></div>
             <button class="btn btn-gold" onclick="saveQuietOffer()">نشر العرض</button>
           </div>
         </div>
 
-        <div class="tbl-wrap" style="margin-bottom:16px">
+        <div class="tbl-wrap" style="margin-bottom:14px">
           <table>
             <thead><tr><th>العميل</th><th>الموبايل</th><th>الأختام</th><th>ذاكرة القصّة (Haircut Memory)</th><th>واتساب (وحشتنا / عيد ميلاد)</th></tr></thead>
             <tbody id="membersTb"></tbody>
@@ -207,43 +356,63 @@
     </div>
   </main>
 
-  <!-- Mobile Bottom Nav -->
+  <!-- MOBILE NATIVE BOTTOM NAV WITH CRISP SVG ICONS -->
   <nav class="bottom-nav" id="bBottomNav" style="display:none">
-    <button class="bnav-btn active" data-tab="stamp" onclick="goTab('stamp')"><span>الكراسي وQR</span></button>
-    <button class="bnav-btn" data-tab="books" onclick="goTab('books')"><span>الحجوزات</span></button>
-    <button class="bnav-btn" data-tab="manage" onclick="goTab('manage')"><span>الإدارة</span></button>
-    <button class="bnav-btn" data-tab="radar" onclick="goTab('radar')"><span>الرادار</span></button>
+    <button class="bnav-btn active" data-tab="stamp" onclick="goTab('stamp')">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>الكراسي</span>
+    </button>
+    <button class="bnav-btn" data-tab="books" onclick="goTab('books')">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>الحجوزات</span>
+    </button>
+    <button class="bnav-btn" data-tab="manage" onclick="goTab('manage')">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+      <span>الإدارة</span>
+    </button>
+    <button class="bnav-btn" data-tab="radar" onclick="goTab('radar')">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <span>الرادار</span>
+    </button>
   </nav>
 
   <div class="modal-bg" id="iosInstallModal" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
         <h3>تثبيت تطبيق الحلاق</h3>
-        <button class="btn btn-ghost" style="padding:4px 10px" onclick="document.getElementById('iosInstallModal').classList.remove('open')">إغلاق</button>
+        <button class="btn btn-ghost" style="min-height:34px;padding:4px 10px" onclick="document.getElementById('iosInstallModal').classList.remove('open')">إغلاق</button>
       </div>
       <p style="font-size:13px;color:var(--muted)">من قائمة المتصفح اضغط <strong>«تثبيت التطبيق — Install App»</strong> (أندرويد/كمبيوتر) أو <strong>Share → Add to Home Screen</strong> (أيفون).</p>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
-  <script src="./js/pwa-install.js?v=4.0"></script>
-  <script src="./js/club-cloud.js?v=4.0"></script>
+  <script src="./js/pwa-install.js?v=4.1"></script>
+  <script src="./js/club-cloud.js?v=4.1"></script>
   <script>
     const API = window.FOX_CLUB;
     const $ = id => document.getElementById(id);
     let SHOP = null, MEMBERS = [], BOOKINGS = [], LOGS = [];
 
+    function toggleTheme() {
+      const h = document.documentElement;
+      h.dataset.theme = h.dataset.theme === 'dark' ? 'light' : 'dark';
+    }
     function toast(m) { const t=$('toast'); t.textContent=m; t.style.display='block'; setTimeout(()=>t.style.display='none',3200); }
     function goTab(k) {
       ['stamp','books','manage','radar'].forEach(x => { $('p-'+x).style.display = x===k?'block':'none'; });
       document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab===k));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     async function boot() {
       SHOP = await API.getShop(API.getShopSlug());
       $('bShopName').textContent = SHOP.name;
+      $('loginShopTitle').textContent = SHOP.name;
+      $('heroDashName').textContent = SHOP.name;
       $('btnTv').href = `./tv.html?shop=${encodeURIComponent(SHOP.slug)}`;
       $('btnStandee').href = `./standee.html?shop=${encodeURIComponent(SHOP.slug)}`;
+      $('btnCustomer').href = `./index.html?shop=${encodeURIComponent(SHOP.slug)}`;
     }
 
     function doLogin() {
@@ -261,18 +430,27 @@
       const today = new Date().toISOString().slice(0, 10);
       $('chairBoard').innerHTML = (SHOP.chairs || []).map((c, idx) => {
         const st = API.getChairAhead(c, BOOKINGS, today);
+        const initial = (c.barber || 'ح').trim().charAt(0);
         return `
-          <div class="chair-tile ${c.status === 'busy' ? 'busy' : c.status === 'free' ? 'free' : ''}" style="cursor:default">
-            <div style="font-size:11.5px;color:var(--muted)">${c.name} • ${c.specialty || ''}</div>
-            <strong style="display:block;font-size:15.5px;margin:3px 0">${c.barber}</strong>
-            <div style="font-size:12px;margin-bottom:10px">
-              <span class="${c.status==='free'?'badge-ok':c.status==='busy'?'badge-warn':'badge-off'}">${c.status==='free'?'فاضي':c.status==='busy'?'عليه زبون الآن':'إجازة'}</span>
-              <span style="margin-right:6px;font-weight:700">قدامه: <strong class="num">${st.ahead}</strong></span>
+          <div class="chair-pro ${c.status === 'busy' ? 'busy' : c.status === 'free' ? 'free' : ''}">
+            <div class="chair-top">
+              <div class="chair-ava">${initial}</div>
+              <div class="chair-meta">
+                <strong>${c.barber}</strong>
+                <span>${c.name}${c.specialty ? ' • ' + c.specialty : ''}</span>
+              </div>
+              <span class="${c.status==='free'?'badge-ok':c.status==='busy'?'badge-warn':'badge-off'}">${c.status==='free'?'فاضي':c.status==='busy'?'مشغول':'إجازة'}</span>
             </div>
-            <div style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap">
-              <button class="btn btn-gold" style="padding:5px 9px;font-size:11.5px" onclick="toggleChairBusy(${idx})">${c.status==='busy'?'فضّي الكرسي':'بدأ حلاقة'}</button>
-              <button class="btn btn-ghost" style="padding:5px 8px;font-size:11.5px" onclick="chgWalkin(${idx},1)">+ زبون محل</button>
-              ${(c.waiting_walkins||0)>0 ? `<button class="btn btn-ghost" style="padding:5px 8px;font-size:11.5px" onclick="chgWalkin(${idx},-1)">-1</button>` : ''}
+            <div class="chair-stats">
+              <span style="color:var(--muted)">المنتظرين قدامه الآن:</span>
+              <strong class="num" style="color:${st.ahead>0?'var(--gold-bright)':'var(--trust)'};font-size:14px">${st.ahead} ${st.ahead===0?'(متاح فوراً)':`(~${st.mins} د)`}</strong>
+            </div>
+            <div class="chair-actions">
+              <button class="btn btn-gold" style="min-height:36px;padding:6px 10px;font-size:12px" onclick="toggleChairBusy(${idx})">${c.status==='busy'?'فضّي الكرسي':'بدأ حلاقة'}</button>
+              <div style="display:flex;gap:5px">
+                <button class="btn btn-ghost" style="min-height:36px;padding:6px 10px;font-size:12px" onclick="chgWalkin(${idx},1)">+ زبون محل</button>
+                ${(c.waiting_walkins||0)>0 ? `<button class="btn btn-ghost" style="min-height:36px;padding:6px 9px;font-size:12px" onclick="chgWalkin(${idx},-1)">-1</button>` : ''}
+              </div>
             </div>
           </div>`;
       }).join('');
@@ -296,20 +474,20 @@
     function renderCrudPanels() {
       $('stBarber').innerHTML = (SHOP.chairs || []).map(c => `<option value="${c.barber}">${c.barber} (${c.name})</option>`).join('');
       $('chairsCrudList').innerHTML = (SHOP.chairs || []).map((c, i) => `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border-radius:9px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:7px">
-          <div><strong>${c.barber}</strong> <span style="font-size:11.5px;color:var(--muted)">(${c.name} • ${c.specialty || ''})</span></div>
-          <div style="display:flex;gap:5px">
-            <button class="btn btn-ghost" style="padding:4px 8px;font-size:11px" onclick="editChair(${i})">تعديل</button>
-            <button class="btn btn-danger" style="padding:4px 8px;font-size:11px" onclick="delChair(${i})">حذف</button>
+        <div class="crud-row">
+          <div style="min-width:0"><strong>${c.barber}</strong> <span style="font-size:12px;color:var(--muted)">(${c.name}${c.specialty ? ' • ' + c.specialty : ''})</span></div>
+          <div style="display:flex;gap:5px;flex-shrink:0">
+            <button class="btn btn-ghost" style="min-height:32px;padding:4px 10px;font-size:11.5px" onclick="editChair(${i})">تعديل</button>
+            <button class="btn btn-danger" style="min-height:32px;padding:4px 10px;font-size:11.5px" onclick="delChair(${i})">حذف</button>
           </div>
         </div>`).join('');
 
       $('svcsCrudList').innerHTML = (SHOP.services || []).map((s, i) => `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border-radius:9px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:7px">
-          <div><strong>${s.name}</strong> <span class="num" style="color:var(--gold-bright);font-weight:800">${s.price} ج.م</span> <span style="font-size:11px;color:var(--muted)">(${s.mins} د)</span></div>
-          <div style="display:flex;gap:5px">
-            <button class="btn btn-ghost" style="padding:4px 8px;font-size:11px" onclick="editSvc(${i})">تعديل</button>
-            <button class="btn btn-danger" style="padding:4px 8px;font-size:11px" onclick="delSvc(${i})">حذف</button>
+        <div class="crud-row">
+          <div style="min-width:0"><strong>${s.name}</strong> <span class="num" style="color:var(--gold-bright);font-weight:700">${s.price} ج.م</span> <span style="font-size:11.5px;color:var(--muted)">(${s.mins} د)</span></div>
+          <div style="display:flex;gap:5px;flex-shrink:0">
+            <button class="btn btn-ghost" style="min-height:32px;padding:4px 10px;font-size:11.5px" onclick="editSvc(${i})">تعديل</button>
+            <button class="btn btn-danger" style="min-height:32px;padding:4px 10px;font-size:11.5px" onclick="delSvc(${i})">حذف</button>
           </div>
         </div>`).join('');
 
@@ -320,7 +498,7 @@
       $('setOpen').value = SHOP.open_hour || 12;
       $('setClose').value = SHOP.close_hour || 24;
       $('setOffDay').value = SHOP.off_day !== undefined ? String(SHOP.off_day) : '-1';
-      $('setAccent').value = SHOP.accent || '#D4AF37';
+      $('setAccent').value = SHOP.accent || '#C6A46C';
       $('quietOfferInp').value = SHOP.quiet_offer || '';
     }
 
@@ -371,6 +549,8 @@
       SHOP.off_day = Number($('setOffDay').value);
       SHOP.accent = $('setAccent').value;
       await API.saveShop(SHOP);
+      $('bShopName').textContent = SHOP.name;
+      $('heroDashName').textContent = SHOP.name;
       toast('تم حفظ إعدادات الصالون وتحديث تطبيق الزبون فوراً!');
     });
 
@@ -404,8 +584,8 @@
           <td><span class="${b.status==='confirmed'?'badge-ok':b.status==='completed'?'badge-warn':'badge-off'}">${b.status==='confirmed'?'مؤكد':b.status==='completed'?'تم':b.status==='skipped'?'تأخر (Skip)':'ملغي'}</span></td>
           <td style="display:flex;gap:5px">
             ${b.status==='confirmed' ? `
-              <button class="btn btn-wa" style="padding:4px 8px;font-size:11.5px" onclick="finishBk('${b.code}')">تم (+إيراد)</button>
-              <button class="btn btn-danger" style="padding:4px 8px;font-size:11.5px" onclick="skipBk('${b.code}')">تخطي Skip</button>
+              <button class="btn btn-wa" style="min-height:32px;padding:4px 9px;font-size:11.5px" onclick="finishBk('${b.code}')">تم (+إيراد)</button>
+              <button class="btn btn-danger" style="min-height:32px;padding:4px 9px;font-size:11.5px" onclick="skipBk('${b.code}')">تخطي Skip</button>
             ` : '<span style="color:var(--muted);font-size:11.5px">—</span>'}
           </td>
         </tr>`;
@@ -418,12 +598,12 @@
           <td><strong>${m.name}</strong></td><td class="num">${m.phone}</td>
           <td class="num"><strong>${m.stamps} / ${SHOP.reward_stamps}</strong></td>
           <td style="display:flex;gap:5px;align-items:center">
-            <input id="hn-${m.phone}" value="${(m.haircut_note || '').replace(/"/g,'&quot;')}" placeholder="مثال: جناب 0.5 + مقص فوق" style="padding:5px 8px;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-family:inherit;font-size:12px;width:185px" />
-            <button class="btn btn-ghost" style="padding:4px 8px;font-size:11px" onclick="saveNote('${m.phone}')">حفظ</button>
+            <input id="hn-${m.phone}" value="${(m.haircut_note || '').replace(/"/g,'&quot;')}" placeholder="مثال: جناب 0.5 + مقص فوق" style="padding:6px 9px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-family:inherit;font-size:12px;width:185px" />
+            <button class="btn btn-ghost" style="min-height:32px;padding:4px 9px;font-size:11px" onclick="saveNote('${m.phone}')">حفظ</button>
           </td>
           <td style="display:flex;gap:5px">
-            <a class="btn btn-wa" style="padding:4px 8px;font-size:11.5px" target="_blank" href="https://wa.me/2${m.phone}?text=${winMsg}">وحشتنا</a>
-            ${m.birth_date ? `<a class="btn btn-gold" style="padding:4px 8px;font-size:11.5px" target="_blank" href="https://wa.me/2${m.phone}?text=${bdayMsg}">عيد ميلاد</a>` : ''}
+            <a class="btn btn-wa" style="min-height:32px;padding:4px 9px;font-size:11.5px" target="_blank" href="https://wa.me/2${m.phone}?text=${winMsg}">وحشتنا</a>
+            ${m.birth_date ? `<a class="btn btn-gold" style="min-height:32px;padding:4px 9px;font-size:11.5px" target="_blank" href="https://wa.me/2${m.phone}?text=${bdayMsg}">عيد ميلاد</a>` : ''}
           </td>
         </tr>`;
       }).join('') || '<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--muted)">لا يوجد عملاء بعد</td></tr>';
@@ -454,7 +634,7 @@
             const msg = encodeURIComponent(`أهلاً ${s.name}، خبر حلو من ${SHOP.name}! دورك اتقدم تلقائياً بسبب اعتذار العميل السابق.\nميعادك الجديد: اليوم الساعة ${s.time} (بدلاً من ${s.shifted_from}) مع ${s.barber}.\nلو مناسبك نورنا، ولو حابب تعدّل أو تلغي الميعاد اضغط هنا:\n${custBase}`);
             return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:var(--surface);border-radius:8px;margin-bottom:6px">
               <span><strong>${s.name}</strong> (${s.shifted_from} → <strong class="num" style="color:var(--gold-bright)">${s.time}</strong>)</span>
-              <a class="btn btn-wa" style="padding:5px 11px;font-size:12px" target="_blank" href="https://wa.me/2${s.phone}?text=${msg}">إرسال إشعار واتساب</a>
+              <a class="btn btn-wa" style="min-height:34px;padding:5px 11px;font-size:12px" target="_blank" href="https://wa.me/2${s.phone}?text=${msg}">إرسال إشعار واتساب</a>
             </div>`;
           }).join('');
       } else {
@@ -469,7 +649,7 @@
     }
     async function saveQuietOffer() { SHOP.quiet_offer = $('quietOfferInp').value.trim(); await API.saveShop(SHOP); toast('تم نشر العرض المباشر'); }
     function shareBarberReferral() {
-      const msg = encodeURIComponent(`أهلاً FOX Agency، أنا حلاق جاي عن طريق "${SHOP.name}" وعايز أشترك في تطبيق FOX Barber Club للصالون بتاعي!`);
+      const msg = encodeURIComponent(`أهلاً FOX Agency، أنا حلاق جاي عن طريق "${SHOP.name}" وعايز أشترك في تطبيق FOX Barber Pro للصالون بتاعي!`);
       window.open(`https://wa.me/${API.AGENCY_WA}?text=${msg}`, '_blank');
     }
     async function doStamp() {
