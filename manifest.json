@@ -1,0 +1,12 @@
+{
+  "name": "FOX Club — كارت الولاء والحجز الذكي",
+  "short_name": "FOX Club",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070A10",
+  "theme_color": "#0B0F17",
+  "icons": [
+    { "src": "./assets/fox-logo.jpg", "sizes": "192x192", "type": "image/jpeg" },
+    { "src": "./assets/fox-logo.jpg", "sizes": "512x512", "type": "image/jpeg" }
+  ]
+}
