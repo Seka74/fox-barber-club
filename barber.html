@@ -5,13 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#09090B" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>تطبيق إدارة الصالون — FOX Barber Pro</title>
+  <title>تطبيق إدارة الصالون — FOX Barber Pro v3.0</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./assets/fox-logo.jpg" />
   <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg" />
-  <link rel="stylesheet" href="./css/barber-app.css?v=2.0" />
+  <link rel="stylesheet" href="./css/barber-app.css?v=3.0" />
 </head>
 <body>
+  <!-- Subtle Floating Barbershop Background Icons -->
+  <div class="barber-float-bg" aria-hidden="true">
+    <svg class="bf-ico" style="top:10%;right:5%;width:105px;height:105px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg>
+    <svg class="bf-ico" style="bottom:14%;left:6%;width:115px;height:115px;animation-delay:-7s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="7" y="2" width="10" height="5" rx="1"/><path d="M8 7h8l1 12a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3L8 7z"/></svg>
+  </div>
 
   <header class="app-header">
     <div class="app-wrap header-inner">
@@ -21,22 +26,19 @@
         </div>
         <div>
           <div class="brand-title" id="bShopName">تطبيق إدارة الصالون</div>
-          <div class="brand-sub">لوحة الحلاق • الكراسي • ماسح QR • الحجوزات</div>
+          <div class="brand-sub">تحكم كامل في الكراسي والخدمات والحجوزات والـ QR</div>
         </div>
       </div>
 
       <nav class="desk-nav" id="bDeskNav" style="display:none">
-        <button class="dnav-btn active" data-tab="stamp" onclick="goTab('stamp')">الكراسي وختم QR</button>
-        <button class="dnav-btn" data-tab="books" onclick="goTab('books')">الحجوزات</button>
-        <button class="dnav-btn" data-tab="radar" onclick="goTab('radar')">رادار الزباين</button>
-        <button class="dnav-btn" data-tab="audit" onclick="goTab('audit')">سجل الرقابة</button>
+        <button class="dnav-btn active" data-tab="stamp" onclick="goTab('stamp')">الكراسي وQR</button>
+        <button class="dnav-btn" data-tab="books" onclick="goTab('books')">الحجوزات وSkip</button>
+        <button class="dnav-btn" data-tab="manage" onclick="goTab('manage')">إدارة الكراسي والخدمات</button>
+        <button class="dnav-btn" data-tab="radar" onclick="goTab('radar')">الرادار و200 ج.م</button>
       </nav>
 
       <div style="display:flex;gap:7px;align-items:center">
-        <button class="btn-install pwa-install-trigger" type="button" onclick="FOX_INSTALL_PWA()">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>تثبيت تطبيق الحلاق</span>
-        </button>
+        <button class="btn-install pwa-install-trigger" type="button" onclick="FOX_INSTALL_PWA()">تثبيت تطبيق الحلاق</button>
         <a class="btn btn-ghost" style="padding:7px 11px;font-size:12px" id="btnStandee" href="./standee.html" target="_blank">استاند QR</a>
         <a class="btn btn-ghost" style="padding:7px 11px;font-size:12px" id="btnTv" href="./tv.html" target="_blank">شاشة TV</a>
       </div>
@@ -44,61 +46,48 @@
   </header>
 
   <main class="app-wrap">
-    <!-- Install App Strip -->
     <div class="install-banner" id="installBanner">
       <div>
-        <strong style="font-size:13.5px;display:block">ثبّت تطبيق الحلاق على موبايلك أو جهاز الكاشير</strong>
-        <span style="font-size:11.5px;color:var(--muted)">افتحه كأيقونة مباشرة لختم كروت الزباين ومتابعة الحجوزات في ثانية</span>
+        <strong style="font-size:13.5px;display:block">ثبّت تطبيق إدارة الصالون على موبايلك أو جهاز الكاشير</strong>
+        <span style="font-size:11.5px;color:var(--muted)">أيقونة مستقلة لختم الكروت والتحكم في الكراسي والحجوزات فوراً</span>
       </div>
       <button class="btn-install" type="button" onclick="FOX_INSTALL_PWA()">تثبيت الآن</button>
     </div>
 
     <!-- PIN Login -->
     <div id="loginBox" class="card" style="max-width:410px;margin:48px auto;text-align:center;border-top:3px solid var(--gold)">
-      <div class="brand-emblem" style="width:54px;height:54px;margin:0 auto 12px">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg>
-      </div>
-      <h2 style="margin-bottom:6px">دخول تطبيق الحلاق والإدارة</h2>
+      <h2 style="margin-bottom:6px">دخول صاحب الصالون / الحلاق</h2>
       <p class="sec-sub">الرمز السري للديمو: <strong class="num" style="color:var(--gold-bright)">1234</strong></p>
       <input id="pinInp" type="password" class="num" placeholder="••••" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);text-align:center;font-size:20px;letter-spacing:6px;margin-bottom:12px" onkeydown="if(event.key==='Enter') doLogin()" />
       <button class="btn btn-gold" style="width:100%;padding:12px" onclick="doLogin()">تسجيل الدخول</button>
       <div id="pinErr" style="color:var(--danger);font-size:12.5px;font-weight:700;margin-top:8px"></div>
     </div>
 
-    <!-- Barber App Dashboard -->
+    <!-- Dashboard -->
     <div id="dashApp" style="display:none;padding-top:14px">
       <div class="kpi-grid">
         <div class="kpi"><small>الزباين المسجلين</small><strong class="num" id="kMembers">0</strong></div>
-        <div class="kpi"><small>حجوزات اليوم</small><strong class="num" style="color:var(--gold-bright)" id="kBooks">0</strong></div>
-        <div class="kpi"><small>زباين مختفين (+25 يوم)</small><strong class="num" style="color:#F59E0B" id="kLost">0</strong></div>
-        <div class="kpi"><small>انتهاء اشتراكك</small><strong class="num" style="color:var(--trust);font-size:16px" id="kExp">—</strong></div>
+        <div class="kpi"><small>حجوزات اليوم النشطة</small><strong class="num" style="color:var(--gold-bright)" id="kBooks">0</strong></div>
+        <div class="kpi"><small>إيراد اليوم المسجّل</small><strong class="num" style="color:var(--trust)" id="kRev">0 ج.م</strong></div>
+        <div class="kpi"><small>انتهاء اشتراكك</small><strong class="num" style="font-size:16px" id="kExp">—</strong></div>
       </div>
 
-      <!-- TAB 1: LIVE CHAIR BOARD + SECURE QR STAMP -->
+      <!-- TAB 1: LIVE CHAIR BOARD + WALK-INS + QR STAMP -->
       <section id="p-stamp">
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:6px">
-            <div>
-              <h3 class="sec-title">لوحة الكراسي الحية (اضغط على أي كرسي لتغيير حالته)</h3>
-              <p class="sec-sub" style="margin-bottom:0">تتحدث لحظياً عند كل الزباين وعلى شاشة التليفزيون في الصالون</p>
-            </div>
-            <div style="display:flex;gap:6px">
-              <button class="btn btn-ghost" style="padding:6px 11px;font-size:12px" onclick="chgQueue(-1)">-1 منتظر</button>
-              <button class="btn btn-gold" style="padding:6px 11px;font-size:12px" onclick="chgQueue(1)">+1 منتظر (<span class="num" id="liveQVal">0</span>)</button>
-            </div>
-          </div>
+          <h3 class="sec-title">لوحة الكراسي الحية (مزامنة فورية للزباين وشاشة TV)</h3>
+          <p class="sec-sub">غيّر حالة كل كرسي أو أضف زبون داخل المحل (Walk-In) ليعرف الزبون أونلاين بالظبط قدامه كام واحد!</p>
           <div class="chair-grid" id="chairBoard"></div>
         </div>
 
         <div class="card">
           <h3 class="sec-title">ختم كارت الزبون (محمي ضد النصب 12 ساعة)</h3>
-          <p class="sec-sub">امسح QR الزبون بالكاميرا أو اكتب رقم موبايله لإضافة ختم أو صرف الحلاقة المجانية</p>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0">
             <div class="field"><label>الحلاق المنفذ</label><select id="stBarber"></select></div>
             <div class="field"><label>رقم موبايل الزبون (أو امسح QR)</label><input id="stPhone" class="num" placeholder="01xxxxxxxxx" /></div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-gold" onclick="doStamp(false)">إضافة 1 ختم للزبون</button>
+            <button class="btn btn-gold" onclick="doStamp()">إضافة 1 ختم للزبون</button>
             <button class="btn btn-wa" onclick="doRedeem()">صرف المكافأة المجانية</button>
             <button class="btn btn-ghost" onclick="startQrCam()">فتح كاميرا ماسح QR</button>
           </div>
@@ -107,38 +96,110 @@
         </div>
       </section>
 
-      <!-- TAB 2: BOOKINGS -->
+      <!-- TAB 2: BOOKINGS + SMART SKIP & SHIFT + DAILY REVENUE BY BARBER -->
       <section id="p-books" style="display:none">
+        <div id="shiftNotifyBox" class="card" style="display:none;border-color:var(--trust);background:var(--trust-soft)"></div>
+        <div class="card" style="margin-bottom:14px">
+          <h3 class="sec-title">ملخص شغل وإيراد اليوم لكل حلاق</h3>
+          <div id="barberRevRow" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:13px"></div>
+        </div>
         <div class="tbl-wrap">
           <table>
-            <thead><tr><th>الكود</th><th>الزبون</th><th>الموبايل</th><th>الخدمة والملاحظة</th><th>الحلاق</th><th>الميعاد</th><th>الحالة</th><th>إجراء</th></tr></thead>
+            <thead><tr><th>الكود</th><th>الزبون</th><th>الموبايل</th><th>الخدمة</th><th>الحلاق</th><th>الميعاد</th><th>الحالة</th><th>إجراء سريع (تم / Skip ترحيل)</th></tr></thead>
             <tbody id="booksTb"></tbody>
           </table>
         </div>
       </section>
 
-      <!-- TAB 3: RADAR & QUIET OFFER -->
-      <section id="p-radar" style="display:none">
-        <div class="card">
-          <h3 class="sec-title">رسالة «الصالون فاضي دلوقتي» (تظهر فوراً للجميع)</h3>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-            <input id="quietOfferInp" style="flex:1;min-width:220px;padding:10px 12px;border-radius:9px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-family:inherit" placeholder="مثال: الكراسي فاضية دلوقتي — تعالى من غير دور وخد ماسك هدية!" />
-            <button class="btn btn-gold" onclick="saveQuietOffer()">نشر العرض الآن</button>
+      <!-- TAB 3: FULL OWNER CRUD (CHAIRS, BARBERS, SERVICES, ADDONS, PRODUCTS, HOURS & BRANDING) -->
+      <section id="p-manage" style="display:none">
+        <div class="grid-2">
+          <!-- Chairs & Barbers CRUD -->
+          <div class="card">
+            <h3 class="sec-title">إدارة الكراسي والحلاقين (إضافة / تعديل / حذف)</h3>
+            <form id="addChairForm" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+              <input id="ncName" placeholder="اسم الكرسي (مثال: كرسي #4)" required style="padding:9px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-family:inherit" />
+              <input id="ncBarber" placeholder="اسم الحلاق *" required style="padding:9px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-family:inherit" />
+              <input id="ncSpec" placeholder="التخصص (Fade / دقن / عرسان)" style="grid-column:1/-1;padding:9px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-family:inherit" />
+              <button class="btn btn-gold" style="grid-column:1/-1" type="submit">+ إضافة كرسي وحلاق</button>
+            </form>
+            <div id="chairsCrudList"></div>
+          </div>
+
+          <!-- Services & Prices CRUD -->
+          <div class="card">
+            <h3 class="sec-title">إدارة الخدمات والأسعار (إضافة / تعديل / حذف)</h3>
+            <form id="addSvcForm" style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-bottom:12px">
+              <input id="nsvName" placeholder="اسم الخدمة *" required style="padding:9px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-family:inherit" />
+              <input id="nsvPrice" type="number" placeholder="السعر" required style="padding:9px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-family:inherit" />
+              <input id="nsvMins" type="number" placeholder="دقائق" value="30" style="padding:9px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-family:inherit" />
+              <button class="btn btn-gold" style="grid-column:1/-1" type="submit">+ إضافة خدمة جديدة</button>
+            </form>
+            <div id="svcsCrudList"></div>
           </div>
         </div>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>العميل</th><th>الموبايل</th><th>الأختام</th><th>تاريخ الميلاد</th><th>آخر زيارة</th><th>واتساب سريع</th></tr></thead>
-            <tbody id="membersTb"></tbody>
-          </table>
+
+        <!-- Shop Branding, Hours, Off-Day & Theme Settings -->
+        <div class="card">
+          <h3 class="sec-title">إعدادات الصالون ومواعيد العمل والهوية</h3>
+          <form id="shopSettingsForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px">
+            <div class="field"><label>اسم الصالون</label><input id="setShopName" /></div>
+            <div class="field"><label>العنوان</label><input id="setAddr" /></div>
+            <div class="field"><label>واتساب الصالون</label><input id="setPhone" class="num" /></div>
+            <div class="field"><label>رابط Google Maps للتقييم</label><input id="setMaps" /></div>
+            <div class="field"><label>ساعة الفتح (24h)</label><input id="setOpen" type="number" min="6" max="22" class="num" /></div>
+            <div class="field"><label>ساعة الإغلاق (24h)</label><input id="setClose" type="number" min="12" max="24" class="num" /></div>
+            <div class="field"><label>يوم الإجازة الأسبوعي</label>
+              <select id="setOffDay">
+                <option value="-1">بدون إجازة (مفتوح يومياً)</option>
+                <option value="0">الأحد</option><option value="1">الإثنين</option><option value="2">الثلاثاء</option>
+                <option value="3">الأربعاء</option><option value="4">الخميس</option><option value="5">الجمعة</option><option value="6">السبت</option>
+              </select>
+            </div>
+            <div class="field"><label>لون ثيم التطبيق</label>
+              <select id="setAccent">
+                <option value="#D4AF37">ذهبي ملكي (Gold)</option>
+                <option value="#F97316">برتقالي عصري (FOX Orange)</option>
+                <option value="#10B981">زمردي فاخر (Emerald)</option>
+                <option value="#CBD5E1">فضي بلاتيني (Platinum)</option>
+              </select>
+            </div>
+            <div style="grid-column:1/-1"><button class="btn btn-gold" type="submit">حفظ إعدادات الصالون وتحديث التطبيق فوراً</button></div>
+          </form>
         </div>
       </section>
 
-      <!-- TAB 4: ANTI-FRAUD AUDIT LOG -->
-      <section id="p-audit" style="display:none">
+      <!-- TAB 4: WIN-BACK RADAR, HAIRCUT MEMORY, AUDIT LOG & 200 EGP BARBER REFERRAL -->
+      <section id="p-radar" style="display:none">
+        <!-- 200 EGP Cash Referral Card for Barber -->
+        <div class="card" style="border-color:var(--gold);background:var(--gold-soft)">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+            <div>
+              <h3 class="sec-title" style="color:var(--gold-bright)">اكسب 200 ج.م كاش فوري على كل حلاق زميلك!</h3>
+              <p class="sec-sub" style="margin-bottom:0">رشّح تطبيق FOX Barber لأي صاحب صالون زميلك — وأول ما يشترك تستلم 200 ج.م كاش أو فودافون كاش فوراً.</p>
+            </div>
+            <button class="btn btn-wa" onclick="shareBarberReferral()">دعوة زميل حلاق عبر واتساب</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="sec-title">رسالة «الصالون فاضي دلوقتي» (تظهر لكل الزباين)</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <input id="quietOfferInp" style="flex:1;min-width:220px;padding:10px;border-radius:9px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-family:inherit" />
+            <button class="btn btn-gold" onclick="saveQuietOffer()">نشر العرض</button>
+          </div>
+        </div>
+
+        <div class="tbl-wrap" style="margin-bottom:16px">
+          <table>
+            <thead><tr><th>العميل</th><th>الموبايل</th><th>الأختام</th><th>ذاكرة القصّة (Haircut Memory)</th><th>واتساب (وحشتنا / عيد ميلاد)</th></tr></thead>
+            <tbody id="membersTb"></tbody>
+          </table>
+        </div>
+
         <div class="tbl-wrap">
           <table>
-            <thead><tr><th>الوقت</th><th>النوع</th><th>العميل</th><th>الموبايل</th><th>الحلاق</th><th>الرصيد بعد العملية</th></tr></thead>
+            <thead><tr><th>الوقت</th><th>نوع الحركة (سجل الرقابة)</th><th>العميل</th><th>الحلاق</th><th>الرصيد</th></tr></thead>
             <tbody id="auditTb"></tbody>
           </table>
         </div>
@@ -146,68 +207,43 @@
     </div>
   </main>
 
-  <!-- Mobile Bottom Nav for Barber App -->
+  <!-- Mobile Bottom Nav -->
   <nav class="bottom-nav" id="bBottomNav" style="display:none">
     <button class="bnav-btn active" data-tab="stamp" onclick="goTab('stamp')"><span>الكراسي وQR</span></button>
     <button class="bnav-btn" data-tab="books" onclick="goTab('books')"><span>الحجوزات</span></button>
+    <button class="bnav-btn" data-tab="manage" onclick="goTab('manage')"><span>الإدارة</span></button>
     <button class="bnav-btn" data-tab="radar" onclick="goTab('radar')"><span>الرادار</span></button>
-    <button class="bnav-btn" data-tab="audit" onclick="goTab('audit')"><span>الرقابة</span></button>
   </nav>
 
-  <!-- iOS / Manual Install Modal -->
   <div class="modal-bg" id="iosInstallModal" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
         <h3>تثبيت تطبيق الحلاق</h3>
         <button class="btn btn-ghost" style="padding:4px 10px" onclick="document.getElementById('iosInstallModal').classList.remove('open')">إغلاق</button>
       </div>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:10px">من قائمة المتصفح اضغط <strong>«تثبيت التطبيق — Install App»</strong> (أندرويد/كمبيوتر) أو <strong>Share -> Add to Home Screen</strong> (أيفون).</p>
+      <p style="font-size:13px;color:var(--muted)">من قائمة المتصفح اضغط <strong>«تثبيت التطبيق — Install App»</strong> (أندرويد/كمبيوتر) أو <strong>Share → Add to Home Screen</strong> (أيفون).</p>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
-  <script src="./js/pwa-install.js?v=2.0"></script>
-  <script src="./js/club-cloud.js?v=2.0"></script>
+  <script src="./js/pwa-install.js?v=3.0"></script>
+  <script src="./js/club-cloud.js?v=3.0"></script>
   <script>
     const API = window.FOX_CLUB;
     const $ = id => document.getElementById(id);
-    let SHOP = null, MEMBERS = [], BOOKINGS = [], LOGS = [], chairStates = [];
+    let SHOP = null, MEMBERS = [], BOOKINGS = [], LOGS = [];
 
-    function toast(m) { const t=$('toast'); t.textContent=m; t.style.display='block'; setTimeout(()=>t.style.display='none',3000); }
+    function toast(m) { const t=$('toast'); t.textContent=m; t.style.display='block'; setTimeout(()=>t.style.display='none',3200); }
     function goTab(k) {
-      ['stamp','books','radar','audit'].forEach(x => { $('p-'+x).style.display = x===k?'block':'none'; });
+      ['stamp','books','manage','radar'].forEach(x => { $('p-'+x).style.display = x===k?'block':'none'; });
       document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab===k));
     }
 
     async function boot() {
       SHOP = await API.getShop(API.getShopSlug());
-      $('bShopName').textContent = `${SHOP.name}`;
+      $('bShopName').textContent = SHOP.name;
       $('btnTv').href = `./tv.html?shop=${encodeURIComponent(SHOP.slug)}`;
       $('btnStandee').href = `./standee.html?shop=${encodeURIComponent(SHOP.slug)}`;
-      const barbers = SHOP.barbers || ['كابتن أحمد', 'كابتن يوسف', 'كابتن كريم'];
-      chairStates = barbers.map((b, i) => ({ name: b, busy: i === 0 && (SHOP.live_queue_count || 0) > 0 }));
-    }
-
-    function renderChairs() {
-      $('chairBoard').innerHTML = chairStates.map((c, idx) => `
-        <div class="chair-tile ${c.busy ? 'busy' : 'free'}" onclick="toggleChair(${idx})">
-          <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px">كرسي #${idx + 1}</div>
-          <strong style="display:block;font-size:15px;margin-bottom:6px">${c.name}</strong>
-          <span class="${c.busy ? 'badge-warn' : 'badge-ok'}">${c.busy ? 'مشغول الآن' : 'فاضي — جاهز'}</span>
-        </div>
-      `).join('');
-    }
-
-    async function toggleChair(idx) {
-      chairStates[idx].busy = !chairStates[idx].busy;
-      const busyCnt = chairStates.filter(c => c.busy).length;
-      const allBusy = busyCnt === chairStates.length;
-      SHOP.live_queue_count = allBusy ? Math.max(1, Number(SHOP.live_queue_count || 1)) : 0;
-      SHOP.live_wait_mins = SHOP.live_queue_count * 15;
-      await API.saveShop(SHOP);
-      $('liveQVal').textContent = SHOP.live_queue_count;
-      renderChairs();
-      toast(`تم تحديث حالة ${chairStates[idx].name} لحظياً`);
     }
 
     function doLogin() {
@@ -218,74 +254,234 @@
       $('dashApp').style.display = 'block';
       $('bDeskNav').style.display = '';
       $('bBottomNav').style.display = '';
-      $('stBarber').innerHTML = (SHOP.barbers || ['الإدارة']).map(b => `<option value="${b}">${b}</option>`).join('');
-      $('quietOfferInp').value = SHOP.quiet_offer || '';
-      renderChairs();
       refreshAll();
     }
 
-    async function refreshAll() {
-      [MEMBERS, BOOKINGS, LOGS] = await Promise.all([API.getMembers(SHOP.slug), API.getBookings(SHOP.slug), API.getAuditLogs(SHOP.slug)]);
+    function renderChairsBoard() {
       const today = new Date().toISOString().slice(0, 10);
+      $('chairBoard').innerHTML = (SHOP.chairs || []).map((c, idx) => {
+        const st = API.getChairAhead(c, BOOKINGS, today);
+        return `
+          <div class="chair-tile ${c.status === 'busy' ? 'busy' : c.status === 'free' ? 'free' : ''}" style="cursor:default">
+            <div style="font-size:11.5px;color:var(--muted)">${c.name} • ${c.specialty || ''}</div>
+            <strong style="display:block;font-size:15.5px;margin:3px 0">${c.barber}</strong>
+            <div style="font-size:12px;margin-bottom:10px">
+              <span class="${c.status==='free'?'badge-ok':c.status==='busy'?'badge-warn':'badge-off'}">${c.status==='free'?'فاضي':c.status==='busy'?'عليه زبون الآن':'إجازة'}</span>
+              <span style="margin-right:6px;font-weight:700">قدامه: <strong class="num">${st.ahead}</strong></span>
+            </div>
+            <div style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap">
+              <button class="btn btn-gold" style="padding:5px 9px;font-size:11.5px" onclick="toggleChairBusy(${idx})">${c.status==='busy'?'فضّي الكرسي':'بدأ حلاقة'}</button>
+              <button class="btn btn-ghost" style="padding:5px 8px;font-size:11.5px" onclick="chgWalkin(${idx},1)">+ زبون محل</button>
+              ${(c.waiting_walkins||0)>0 ? `<button class="btn btn-ghost" style="padding:5px 8px;font-size:11.5px" onclick="chgWalkin(${idx},-1)">-1</button>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function toggleChairBusy(idx) {
+      const c = SHOP.chairs[idx];
+      c.status = c.status === 'busy' ? 'free' : 'busy';
+      await API.saveShop(SHOP);
+      renderChairsBoard();
+      toast(`تم تحديث ${c.barber}: ${c.status === 'busy' ? 'عليه زبون الآن' : 'الكرسي فاضي الآن'}`);
+    }
+    async function chgWalkin(idx, d) {
+      const c = SHOP.chairs[idx];
+      c.waiting_walkins = Math.max(0, Number(c.waiting_walkins || 0) + d);
+      await API.saveShop(SHOP);
+      renderChairsBoard();
+      toast(`المنتظرين عند ${c.barber} الآن: ${c.waiting_walkins}`);
+    }
+
+    function renderCrudPanels() {
+      $('stBarber').innerHTML = (SHOP.chairs || []).map(c => `<option value="${c.barber}">${c.barber} (${c.name})</option>`).join('');
+      $('chairsCrudList').innerHTML = (SHOP.chairs || []).map((c, i) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border-radius:9px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:7px">
+          <div><strong>${c.barber}</strong> <span style="font-size:11.5px;color:var(--muted)">(${c.name} • ${c.specialty || ''})</span></div>
+          <div style="display:flex;gap:5px">
+            <button class="btn btn-ghost" style="padding:4px 8px;font-size:11px" onclick="editChair(${i})">تعديل</button>
+            <button class="btn btn-danger" style="padding:4px 8px;font-size:11px" onclick="delChair(${i})">حذف</button>
+          </div>
+        </div>`).join('');
+
+      $('svcsCrudList').innerHTML = (SHOP.services || []).map((s, i) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border-radius:9px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:7px">
+          <div><strong>${s.name}</strong> <span class="num" style="color:var(--gold-bright);font-weight:800">${s.price} ج.م</span> <span style="font-size:11px;color:var(--muted)">(${s.mins} د)</span></div>
+          <div style="display:flex;gap:5px">
+            <button class="btn btn-ghost" style="padding:4px 8px;font-size:11px" onclick="editSvc(${i})">تعديل</button>
+            <button class="btn btn-danger" style="padding:4px 8px;font-size:11px" onclick="delSvc(${i})">حذف</button>
+          </div>
+        </div>`).join('');
+
+      $('setShopName').value = SHOP.name || '';
+      $('setAddr').value = SHOP.address || '';
+      $('setPhone').value = SHOP.phone || '';
+      $('setMaps').value = SHOP.google_maps_url || '';
+      $('setOpen').value = SHOP.open_hour || 12;
+      $('setClose').value = SHOP.close_hour || 24;
+      $('setOffDay').value = SHOP.off_day !== undefined ? String(SHOP.off_day) : '-1';
+      $('setAccent').value = SHOP.accent || '#D4AF37';
+      $('quietOfferInp').value = SHOP.quiet_offer || '';
+    }
+
+    async function editChair(i) {
+      const c = SHOP.chairs[i];
+      const nb = prompt('اسم الحلاق الجديد:', c.barber); if (!nb) return;
+      const ns = prompt('التخصص:', c.specialty || '');
+      c.barber = nb.trim(); c.specialty = (ns || '').trim();
+      await API.saveShop(SHOP); renderChairsBoard(); renderCrudPanels(); toast('تم تعديل الكرسي');
+    }
+    async function delChair(i) {
+      if (SHOP.chairs.length <= 1) { toast('يجب وجود كرسي واحد على الأقل'); return; }
+      if (!confirm('حذف هذا الكرسي والحلاق؟')) return;
+      SHOP.chairs.splice(i, 1); await API.saveShop(SHOP); renderChairsBoard(); renderCrudPanels(); toast('تم الحذف');
+    }
+    async function editSvc(i) {
+      const s = SHOP.services[i];
+      const nn = prompt('اسم الخدمة:', s.name); if (!nn) return;
+      const np = prompt('السعر الجديد (ج.م):', s.price);
+      s.name = nn.trim(); s.price = Number(np || s.price);
+      await API.saveShop(SHOP); renderCrudPanels(); toast('تم تعديل الخدمة');
+    }
+    async function delSvc(i) {
+      if (!confirm('حذف هذه الخدمة؟')) return;
+      SHOP.services.splice(i, 1); await API.saveShop(SHOP); renderCrudPanels(); toast('تم الحذف');
+    }
+
+    $('addChairForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      SHOP.chairs.push({ id: 'ch' + Date.now(), name: $('ncName').value.trim(), barber: $('ncBarber').value.trim(), specialty: $('ncSpec').value.trim(), status: 'free', waiting_walkins: 0 });
+      await API.saveShop(SHOP); $('addChairForm').reset(); renderChairsBoard(); renderCrudPanels(); toast('تم إضافة الكرسي والحلاق بنجاح');
+    });
+
+    $('addSvcForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      SHOP.services.push({ id: 'sv' + Date.now(), name: $('nsvName').value.trim(), price: Number($('nsvPrice').value || 0), mins: Number($('nsvMins').value || 30) });
+      await API.saveShop(SHOP); $('addSvcForm').reset(); renderCrudPanels(); toast('تم إضافة الخدمة بنجاح');
+    });
+
+    $('shopSettingsForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      SHOP.name = $('setShopName').value.trim();
+      SHOP.address = $('setAddr').value.trim();
+      SHOP.phone = $('setPhone').value.trim();
+      SHOP.google_maps_url = $('setMaps').value.trim();
+      SHOP.open_hour = Number($('setOpen').value || 12);
+      SHOP.close_hour = Number($('setClose').value || 24);
+      SHOP.off_day = Number($('setOffDay').value);
+      SHOP.accent = $('setAccent').value;
+      await API.saveShop(SHOP);
+      toast('تم حفظ إعدادات الصالون وتحديث تطبيق الزبون فوراً!');
+    });
+
+    async function refreshAll() {
+      [SHOP, MEMBERS, BOOKINGS, LOGS] = await Promise.all([
+        API.getShop(SHOP.slug), API.getMembers(SHOP.slug), API.getBookings(SHOP.slug), API.getAuditLogs(SHOP.slug)
+      ]);
+      const today = new Date().toISOString().slice(0, 10);
+      const revToday = (SHOP.daily_stats && SHOP.daily_stats.date === today) ? SHOP.daily_stats.revenue : 0;
       $('kMembers').textContent = MEMBERS.length;
       $('kBooks').textContent = BOOKINGS.filter(b => b.date === today && b.status === 'confirmed').length;
-      $('kLost').textContent = MEMBERS.filter(m => (Date.now() - (m.last_visit_ts || 0)) > 25 * 86400000).length;
+      $('kRev').textContent = revToday.toLocaleString('en-US') + ' ج.م';
       $('kExp').textContent = SHOP.expires_at || 'مفتوح';
-      $('liveQVal').textContent = SHOP.live_queue_count || 0;
+
+      const byB = (SHOP.daily_stats && SHOP.daily_stats.date === today && SHOP.daily_stats.by_barber) ? SHOP.daily_stats.by_barber : {};
+      $('barberRevRow').innerHTML = Object.keys(byB).length
+        ? Object.entries(byB).map(([k, v]) => `<div class="badge-warn">${k}: <strong class="num">${v.cuts}</strong> حلاقة • <strong class="num">${v.revenue} ج.م</strong></div>`).join('')
+        : '<span style="color:var(--muted)">اضغط «تم (+إيراد)» على أي حجز مكتمل لتسجيل أرباح اليوم لكل حلاق.</span>';
+
+      renderChairsBoard();
+      renderCrudPanels();
 
       $('booksTb').innerHTML = BOOKINGS.map(b => {
-        const remMsg = encodeURIComponent(`أهلاً ${b.name}، تذكير بموعدك في ${SHOP.name} يوم ${b.date} الساعة ${b.time} مع ${b.barber}.`);
+        const mem = MEMBERS.find(m => m.phone === b.phone);
+        const noShowFlag = mem && mem.no_show_count >= 2 ? `<span class="badge-off" style="font-size:10px;margin-right:4px">تغيّب ${mem.no_show_count}×</span>` : '';
         return `<tr>
-          <td class="num"><strong>${b.code}</strong></td><td>${b.name}</td><td class="num">${b.phone}</td>
-          <td>${b.service}${b.note ? ' • ' + b.note : ''}</td><td>${b.barber}</td><td class="num">${b.date} • ${b.time}</td>
-          <td><span class="${b.status==='confirmed'?'badge-ok':b.status==='completed'?'badge-warn':'badge-off'}">${b.status==='confirmed'?'مؤكد':b.status==='completed'?'تم':'ملغي'}</span></td>
+          <td class="num"><strong>${b.code}</strong></td>
+          <td>${b.name}${noShowFlag}</td><td class="num">${b.phone}</td>
+          <td>${b.service}${b.note ? ' • ' + b.note : ''}</td><td>${b.barber}</td>
+          <td class="num">${b.date} • <strong>${b.time}</strong>${b.shifted_from ? `<div style="font-size:10.5px;color:var(--trust)">تقدّم من ${b.shifted_from}</div>` : ''}</td>
+          <td><span class="${b.status==='confirmed'?'badge-ok':b.status==='completed'?'badge-warn':'badge-off'}">${b.status==='confirmed'?'مؤكد':b.status==='completed'?'تم':b.status==='skipped'?'تأخر (Skip)':'ملغي'}</span></td>
           <td style="display:flex;gap:5px">
-            <a class="btn btn-wa" style="padding:4px 9px;font-size:11.5px" target="_blank" href="https://wa.me/2${b.phone}?text=${remMsg}">واتساب</a>
-            <button class="btn btn-ghost" style="padding:4px 8px;font-size:11.5px" onclick="setBk('${b.code}','completed')">تم</button>
+            ${b.status==='confirmed' ? `
+              <button class="btn btn-wa" style="padding:4px 8px;font-size:11.5px" onclick="finishBk('${b.code}')">تم (+إيراد)</button>
+              <button class="btn btn-danger" style="padding:4px 8px;font-size:11.5px" onclick="skipBk('${b.code}')">تخطي Skip</button>
+            ` : '<span style="color:var(--muted);font-size:11.5px">—</span>'}
           </td>
         </tr>`;
       }).join('') || '<tr><td colspan="8" style="text-align:center;padding:22px;color:var(--muted)">لا توجد حجوزات بعد</td></tr>';
 
       $('membersTb').innerHTML = MEMBERS.map(m => {
-        const days = Math.floor((Date.now() - (m.last_visit_ts || Date.now())) / 86400000);
         const winMsg = encodeURIComponent(`وحشتنا يا ${m.name}! ليك خصم 20% على حلاقتك الجاية في ${SHOP.name}!`);
         const bdayMsg = encodeURIComponent(`كل سنة وإنت طيب يا ${m.name}! هدية عيد ميلادك خصم 20% في ${SHOP.name}!`);
         return `<tr>
           <td><strong>${m.name}</strong></td><td class="num">${m.phone}</td>
-          <td class="num"><strong>${m.stamps} / ${SHOP.reward_stamps || 5}</strong></td>
-          <td class="num">${m.birth_date || '—'}</td><td>منذ ${days} يوم</td>
+          <td class="num"><strong>${m.stamps} / ${SHOP.reward_stamps}</strong></td>
+          <td style="display:flex;gap:5px;align-items:center">
+            <input id="hn-${m.phone}" value="${(m.haircut_note || '').replace(/"/g,'&quot;')}" placeholder="مثال: جناب 0.5 + مقص فوق" style="padding:5px 8px;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-family:inherit;font-size:12px;width:185px" />
+            <button class="btn btn-ghost" style="padding:4px 8px;font-size:11px" onclick="saveNote('${m.phone}')">حفظ</button>
+          </td>
           <td style="display:flex;gap:5px">
-            <a class="btn btn-wa" style="padding:4px 9px;font-size:11.5px" target="_blank" href="https://wa.me/2${m.phone}?text=${winMsg}">وحشتنا</a>
-            ${m.birth_date ? `<a class="btn btn-gold" style="padding:4px 9px;font-size:11.5px" target="_blank" href="https://wa.me/2${m.phone}?text=${bdayMsg}">عيد ميلاد</a>` : ''}
+            <a class="btn btn-wa" style="padding:4px 8px;font-size:11.5px" target="_blank" href="https://wa.me/2${m.phone}?text=${winMsg}">وحشتنا</a>
+            ${m.birth_date ? `<a class="btn btn-gold" style="padding:4px 8px;font-size:11.5px" target="_blank" href="https://wa.me/2${m.phone}?text=${bdayMsg}">عيد ميلاد</a>` : ''}
           </td>
         </tr>`;
-      }).join('') || '<tr><td colspan="6" style="text-align:center;padding:22px;color:var(--muted)">لا يوجد عملاء بعد</td></tr>';
+      }).join('') || '<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--muted)">لا يوجد عملاء بعد</td></tr>';
 
       $('auditTb').innerHTML = LOGS.map(l => `
         <tr><td class="num">${l.created_at}</td><td><span class="${l.type==='stamp'?'badge-ok':'badge-warn'}">${l.type==='stamp'?'إضافة ختم':'صرف مكافأة'}</span></td>
-        <td>${l.customer_name}</td><td class="num">${l.customer_phone}</td><td>${l.barber}</td><td class="num">${l.stamps_after}</td></tr>
-      `).join('') || '<tr><td colspan="6" style="text-align:center;padding:22px;color:var(--muted)">لا توجد حركات مسجلة</td></tr>';
+        <td>${l.customer_name}</td><td>${l.barber}</td><td class="num">${l.stamps_after}</td></tr>`).join('') || '<tr><td colspan="5" style="text-align:center;padding:18px;color:var(--muted)">لا توجد حركات</td></tr>';
     }
 
-    async function chgQueue(d) {
-      SHOP.live_queue_count = Math.max(0, Number(SHOP.live_queue_count || 0) + d);
-      SHOP.live_wait_mins = SHOP.live_queue_count * 15;
-      await API.saveShop(SHOP);
-      $('liveQVal').textContent = SHOP.live_queue_count;
-      toast('تم تحديث الطابور الحي');
+    async function finishBk(code) {
+      const b = BOOKINGS.find(x => x.code === code); if (!b) return;
+      await API.completeBookingAndLogRevenue(SHOP, b);
+      $('stPhone').value = b.phone;
+      toast(`تم إنهاء الحجز (+${b.price} ج.م لإيراد اليوم) — يمكنك الآن ختم كارت الزبون`);
+      refreshAll();
+    }
+
+    async function skipBk(code) {
+      if (!confirm('تخطي هذا العميل (Skip) وترحيل مواعيد العملاء اللي بعده تلقائياً 30 دقيقة للأمام؟')) return;
+      const res = await API.skipBookingAndShift(SHOP, code);
+      const custBase = location.href.replace(/barber\.html.*$/, `index.html?shop=${encodeURIComponent(SHOP.slug)}`);
+      const box = $('shiftNotifyBox');
+      box.style.display = 'block';
+      if (res.shifted.length) {
+        box.innerHTML = `<h3 style="color:var(--trust);margin-bottom:8px">تم تخطي ${res.skipped.name} وترحيل ${res.shifted.length} مواعيد للأمام!</h3>
+          <p style="font-size:12.5px;margin-bottom:10px">اضغط لإرسال إشعار الميعاد الجديد على واتساب لكل عميل (يشمل رابط تعديل أو إلغاء الحجز):</p>` +
+          res.shifted.map(s => {
+            const msg = encodeURIComponent(`أهلاً ${s.name}، خبر حلو من ${SHOP.name}! دورك اتقدم تلقائياً بسبب اعتذار العميل السابق.\nميعادك الجديد: اليوم الساعة ${s.time} (بدلاً من ${s.shifted_from}) مع ${s.barber}.\nلو مناسبك نورنا، ولو حابب تعدّل أو تلغي الميعاد اضغط هنا:\n${custBase}`);
+            return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:var(--surface);border-radius:8px;margin-bottom:6px">
+              <span><strong>${s.name}</strong> (${s.shifted_from} → <strong class="num" style="color:var(--gold-bright)">${s.time}</strong>)</span>
+              <a class="btn btn-wa" style="padding:5px 11px;font-size:12px" target="_blank" href="https://wa.me/2${s.phone}?text=${msg}">إرسال إشعار واتساب</a>
+            </div>`;
+          }).join('');
+      } else {
+        box.innerHTML = `<strong>تم تسجيل تخطي (Skip) للعميل ${res.skipped.name} — لا توجد مواعيد تالية لهذا الحلاق اليوم.</strong>`;
+      }
+      refreshAll();
+    }
+
+    async function saveNote(phone) {
+      await API.saveMemberNote(SHOP.slug, phone, $('hn-' + phone).value.trim());
+      toast('تم حفظ ذاكرة قصّة العميل بنجاح');
     }
     async function saveQuietOffer() { SHOP.quiet_offer = $('quietOfferInp').value.trim(); await API.saveShop(SHOP); toast('تم نشر العرض المباشر'); }
-    async function doStamp(f) {
-      try { const m = await API.addStampSecure(SHOP, $('stPhone').value.trim(), $('stBarber').value, f); $('stFeedback').style.color='var(--trust)'; $('stFeedback').textContent=`تم ختم ${m.name} — رصيده الآن ${m.stamps}/${SHOP.reward_stamps}`; $('stPhone').value=''; refreshAll(); }
+    function shareBarberReferral() {
+      const msg = encodeURIComponent(`أهلاً FOX Agency، أنا حلاق جاي عن طريق "${SHOP.name}" وعايز أشترك في تطبيق FOX Barber Club للصالون بتاعي!`);
+      window.open(`https://wa.me/${API.AGENCY_WA}?text=${msg}`, '_blank');
+    }
+    async function doStamp() {
+      try { const m = await API.addStampSecure(SHOP, $('stPhone').value.trim(), $('stBarber').value); $('stFeedback').style.color='var(--trust)'; $('stFeedback').textContent=`تم ختم ${m.name} (${m.stamps}/${SHOP.reward_stamps})`; $('stPhone').value=''; refreshAll(); }
       catch (e) { $('stFeedback').style.color='var(--danger)'; $('stFeedback').textContent=e.message; }
     }
     async function doRedeem() {
       try { const m = await API.redeemReward(SHOP, $('stPhone').value.trim(), $('stBarber').value); $('stFeedback').style.color='var(--trust)'; $('stFeedback').textContent=`تم صرف المكافأة المجانية لـ ${m.name}!`; refreshAll(); }
       catch (e) { $('stFeedback').style.color='var(--danger)'; $('stFeedback').textContent=e.message; }
     }
-    async function setBk(code, st) { const b = BOOKINGS.find(x => x.code === code); if (!b) return; await API.updateBookingStatus(b, st); refreshAll(); }
     async function startQrCam() {
-      if (!('BarcodeDetector' in window)) { toast('اكتب رقم الزبون مباشرة أو افتح من Chrome على الموبايل'); return; }
+      if (!('BarcodeDetector' in window)) { toast('افتح من Chrome على الموبايل أو اكتب الرقم مباشرة'); return; }
       try {
         const vid = $('qrVideo'); const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
         vid.srcObject = stream; vid.style.display = 'block'; await vid.play();
@@ -293,7 +489,7 @@
         const loop = async () => {
           if (vid.style.display === 'none') return;
           const codes = await det.detect(vid);
-          if (codes.length) { const p = (codes[0].rawValue||'').split('|'); $('stPhone').value = p[2] || codes[0].rawValue; stream.getTracks().forEach(t=>t.stop()); vid.style.display='none'; toast('تم قراءة QR الزبون بنجاح'); return; }
+          if (codes.length) { const p = (codes[0].rawValue||'').split('|'); $('stPhone').value = p[2] || codes[0].rawValue; stream.getTracks().forEach(t=>t.stop()); vid.style.display='none'; toast('تم التقاط QR الزبون'); return; }
           requestAnimationFrame(loop);
         }; loop();
       } catch { toast('تعذر فتح الكاميرا'); }
