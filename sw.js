@@ -1,5 +1,5 @@
-const CACHE_NAME = 'fox-barber-pwa-v3';
-const CORE = ['./', './index.html', './barber.html', './tv.html', './css/barber-app.css?v=3.0', './js/club-cloud.js?v=3.0', './js/customer.js?v=3.0', './manifest.json', './assets/fox-logo.jpg'];
+const CACHE_NAME = 'fox-barber-pwa-v4';
+const CORE = ['./', './index.html', './barber.html', './tv.html', './css/barber-app.css?v=4.0', './js/club-cloud.js?v=4.0', './js/customer.js?v=4.0', './manifest.json', './assets/fox-logo.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(CORE)).catch(() => {}));
