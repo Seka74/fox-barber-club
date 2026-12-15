@@ -56,9 +56,8 @@
           </div>
           <div class="field"><label>الباقة</label>
             <select id="nsPlan">
-              <option value="starter">Starter (150 ج.م/شهر)</option>
-              <option value="pro" selected>Pro (250 ج.م/شهر)</option>
-              <option value="vip">VIP (4,500 تأسيس + FOX Salon)</option>
+              <option value="basic" selected>Basic — تطبيق الويب الكامل (250 ج.م/شهر أو 2,800 مدى الحياة)</option>
+              <option value="premium">Premium — تطبيق الويب + سيستم FOX Salon (5,500 ج.م)</option>
             </select>
           </div>
           <div class="field"><label>واتساب صاحب المحل *</label><input id="nsPhone" class="num" required placeholder="201xxxxxxxxx" /></div>
@@ -82,7 +81,7 @@
   </main>
 
   <div class="toast" id="toast"></div>
-  <script src="./js/club-cloud.js?v=1.0"></script>
+  <script src="./js/club-cloud.js?v=3.0"></script>
   <script>
     const API = window.FOX_CLUB;
     const $ = id => document.getElementById(id);
@@ -101,7 +100,7 @@
     async function loadAll() {
       SHOPS = await API.getShops();
       const activeList = SHOPS.filter(s => !API.isShopExpired(s));
-      const mrr = activeList.reduce((sum, s) => sum + (s.plan === 'starter' ? 150 : 250), 0);
+      const mrr = activeList.reduce((sum, s) => sum + 250, 0);
       $('mkTotal').textContent = SHOPS.length;
       $('mkActive').textContent = activeList.length;
       $('mkOff').textContent = SHOPS.length - activeList.length;
