@@ -2,183 +2,356 @@
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FOX Club | كارت الولاء الديجيتال وحجز المواعيد</title>
-  <meta name="description" content="كارت ولاء ديجيتال بـ QR Code وحجز مواعيد بالموبايل بدون تحميل تطبيق — مدعوم من FOX Agency." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>FOX Barber Club | تطبيق كارت الولاء وحجز الصالون</title>
   <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./assets/fox-logo.jpg" />
   <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg" />
-  <link rel="stylesheet" href="./css/club.css?v=1.0" />
+  <link rel="stylesheet" href="./css/barber-app.css?v=2.0" />
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="container-sm topbar-inner">
-      <div class="brand">
-        <img src="./assets/fox-logo.jpg" alt="FOX Club" />
+  <!-- TOP APP BAR -->
+  <header class="app-header">
+    <div class="app-wrap header-inner">
+      <a class="brand" href="#top" onclick="switchView('home')">
+        <div class="brand-emblem">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+        </div>
         <div>
           <div class="brand-title" id="shopTitle">صالون البرنس VIP</div>
-          <div class="brand-sub" id="shopSub">كارت الولاء وحجز المواعيد الفوري</div>
+          <div class="brand-sub" id="shopSub">تطبيق كارت الولاء والحجز الذكي</div>
         </div>
-      </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desk-nav">
+        <button class="dnav-btn active" data-view="home" onclick="switchView('home')">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          كارت الولاء
+        </button>
+        <button class="dnav-btn" data-view="book" onclick="switchView('book')">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          احجز ميعاد
+        </button>
+        <button class="dnav-btn" data-view="styles" onclick="switchView('styles')">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg>
+          كتالوج القصّات
+        </button>
+        <button class="dnav-btn" data-view="offers" onclick="switchView('offers')">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          العروض والمنتجات
+        </button>
+      </nav>
+
       <div style="display:flex;gap:7px;align-items:center">
-        <button class="btn btn-ghost" style="padding:6px 10px;font-size:12px" id="themeBtn" type="button">المظهر</button>
-        <a class="btn btn-ghost" style="padding:6px 10px;font-size:12px" id="barberLink" href="./barber.html">لوحة الحلاق</a>
+        <button class="btn-install pwa-install-trigger" type="button" onclick="FOX_INSTALL_PWA()">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>تثبيت التطبيق</span>
+        </button>
+        <button class="btn btn-ghost" style="padding:7px 10px" id="themeBtn" type="button" title="تبديل المظهر">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/></svg>
+        </button>
+        <a class="btn btn-ghost" style="padding:7px 11px;font-size:12px" id="barberLink" href="./barber.html">تطبيق الحلاق</a>
       </div>
     </div>
   </header>
 
-  <main class="container-sm" style="padding-bottom:44px">
+  <main class="app-wrap" id="top">
 
-    <!-- Suspended / Expired Overlay (Controlled by Master Admin Kill-Switch & Auto-Expiry) -->
-    <div id="suspendedBox" class="card" style="display:none;margin-top:34px;text-align:center;padding:34px 20px">
+    <!-- Suspended Screen -->
+    <div id="suspendedBox" class="card" style="display:none;margin-top:36px;text-align:center;padding:36px 20px">
       <h2 style="color:var(--danger);margin-bottom:8px">الخدمة متوقفة مؤقتاً</h2>
-      <p style="font-size:13.5px;color:var(--muted);margin-bottom:18px">انتهى اشتراك هذا الصالون أو تم إيقافه مؤقتاً. لتجديد التفعيل الفوري تواصل مع إدارة FOX Agency.</p>
-      <a class="btn btn-wa" href="https://wa.me/201558565832?text=%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20FOX%20Barber%20Club" target="_blank">تجديد الاشتراك عبر واتساب</a>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:18px">انتهى اشتراك هذا الصالون أو تم إيقافه مؤقتاً. للتجديد الفوري تواصل مع FOX Agency.</p>
+      <a class="btn btn-wa" href="https://wa.me/201558565832" target="_blank">تواصل واتساب للتجديد</a>
     </div>
 
     <div id="appWrap">
-      <!-- Live Chair / Queue Banner -->
-      <div class="chair-banner">
-        <div style="display:flex;align-items:center;gap:10px">
-          <span class="pulse-dot" id="chairDot"></span>
+      <!-- Prominent Install App Banner -->
+      <div class="install-banner" id="installBanner">
+        <div style="display:flex;align-items:center;gap:11px">
+          <div class="brand-emblem" style="width:36px;height:36px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
           <div>
-            <strong id="chairStatusText" style="display:block;font-size:13.5px">جاري تحديث حالة الكراسي...</strong>
-            <span id="chairSubText" style="font-size:11.5px;color:var(--muted)">تحديث مباشر من داخل الصالون</span>
+            <strong style="font-size:13.5px;display:block">نزّل تطبيق الصالون على موبايلك أو جهازك بضغطة واحدة</strong>
+            <span style="font-size:11.5px;color:var(--muted)">بدون App Store أو مساحة — كارت الولاء والحجز دايماً على شاشتك</span>
           </div>
         </div>
-        <span class="badge-ok" id="shopPlanBadge">VIP Live</span>
+        <button class="btn-install" type="button" onclick="FOX_INSTALL_PWA()">تثبيت الآن مجاناً</button>
       </div>
 
-      <!-- Quiet Offer Banner (if set by barber) -->
-      <div id="quietOfferBox" style="display:none;background:var(--accent-soft);border:1px solid rgba(249,115,22,.35);border-radius:11px;padding:11px 15px;font-size:13px;font-weight:700;margin-bottom:14px;color:var(--text)"></div>
-
-      <!-- Main Tabs -->
-      <div class="tabs">
-        <button class="tab-btn active" id="tabCardBtn" onclick="switchTab('card')">كارت الولاء (QR)</button>
-        <button class="tab-btn" id="tabBookBtn" onclick="switchTab('book')">حجز ميعاد بالموبايل</button>
-      </div>
-
-      <!-- TAB 1: DIGITAL LOYALTY CARD -->
-      <section id="paneCard">
-        <!-- Registration / Login Form (when no card on device) -->
-        <div id="memberJoinBox" class="card">
-          <h2 style="font-size:18px;margin-bottom:4px">اطلع كارت الولاء المجاني الخاص بك</h2>
-          <p style="font-size:13px;color:var(--muted);margin-bottom:16px" id="rewardIntro">اجمع الأختام مع كل زيارة واحصل على حلاقة مجانية وعرض عيد ميلاد -20%!</p>
-          <form id="joinForm">
-            <div class="field"><label>اسمك *</label><input id="mName" required placeholder="مثال: عمر خالد" /></div>
-            <div class="field"><label>رقم الموبايل (واتساب) *</label><input id="mPhone" class="num" required maxlength="11" placeholder="01xxxxxxxxx" /></div>
-            <div class="field">
-              <label>تاريخ الميلاد (لهدية خصم 20% في عيد ميلادك)</label>
-              <div style="display:grid;grid-template-columns:1fr 1.3fr 1.1fr;gap:7px">
-                <select id="mbDay" class="num"><option value="">اليوم</option></select>
-                <select id="mbMonth"><option value="">الشهر</option></select>
-                <select id="mbYear" class="num"><option value="">السنة</option></select>
-              </div>
+      <!-- Luxury Barbershop Hero Cover -->
+      <section class="barber-hero">
+        <img class="hero-bg" src="./assets/barber-hero.jpg" alt="Barbershop Interior" />
+        <div class="hero-content">
+          <div>
+            <div class="status-chip">
+              <span class="pulse-dot" id="chairDot"></span>
+              <span id="chairStatusText">جاري تحديث حالة الكراسي...</span>
             </div>
-            <div class="field"><label>كود دعوة من صديق (اختياري — تاخدوا ختم هدية!)</label><input id="mRef" class="num" placeholder="مثال: FOX-4521AB" style="text-transform:uppercase" /></div>
-            <button class="btn btn-primary" style="width:100%;padding:12px;font-size:14.5px" type="submit" id="joinBtn">تفعيل كارت الولاء الآن</button>
-          </form>
+            <h1 id="heroShopName" style="font-size:clamp(22px,3vw,32px);margin-bottom:4px">صالون البرنس VIP للحلاقة</h1>
+            <p id="heroAddr" style="font-size:13px;color:#D4D4D8">مدينة نصر — القاهرة • مفتوح يومياً 12:00 ظهراً — 12:00 منتصف الليل • ★ 4.9</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-gold" onclick="switchView('book')">احجز كرسيك الآن</button>
+            <button class="btn btn-ghost" style="background:rgba(18,18,22,.82);color:#fff" onclick="switchView('styles')">تصفح القصّات</button>
+          </div>
         </div>
+      </section>
 
-        <!-- Active Digital Loyalty Card -->
-        <div id="memberCardBox" style="display:none">
-          <div class="loyalty-card">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px">
-              <div>
-                <div style="font-size:11px;color:#FDBA74;font-weight:700;letter-spacing:.05em">DIGITAL LOYALTY PASS</div>
-                <h2 style="font-size:20px;margin-top:2px" id="cardShopName">صالون البرنس VIP</h2>
-              </div>
-              <span class="num" style="background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:800" id="cardCounter">0 / 5</span>
+      <!-- VIEW 1: HOME & VIP LOYALTY PASS -->
+      <section id="view-home">
+        <div id="quietOfferBox" style="display:none;background:var(--gold-soft);border:1px solid rgba(212,175,55,.4);border-radius:12px;padding:12px 16px;font-size:13.5px;font-weight:700;margin-bottom:16px"></div>
+
+        <div class="grid-2">
+          <div>
+            <!-- Member Join Form -->
+            <div id="memberJoinBox" class="card">
+              <h2 class="sec-title">
+                <svg class="ic" style="color:var(--gold)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                استخرج كارت الولاء الذهبي مجاناً
+              </h2>
+              <p class="sec-sub" id="rewardIntro">اجمع 5 أختام واحصل على حلاقة مجانية بالكامل + خصم 20% في عيد ميلادك.</p>
+              <form id="joinForm">
+                <div class="field"><label>اسمك *</label><input id="mName" required placeholder="مثال: عمر خالد" /></div>
+                <div class="field"><label>رقم الموبايل (واتساب) *</label><input id="mPhone" class="num" required maxlength="11" placeholder="01xxxxxxxxx" /></div>
+                <div class="field">
+                  <label>تاريخ الميلاد (لهدية خصم 20% في عيد ميلادك)</label>
+                  <div style="display:grid;grid-template-columns:1fr 1.3fr 1.1fr;gap:7px">
+                    <select id="mbDay" class="num"><option value="">اليوم</option></select>
+                    <select id="mbMonth"><option value="">الشهر</option></select>
+                    <select id="mbYear" class="num"><option value="">السنة</option></select>
+                  </div>
+                </div>
+                <div class="field"><label>كود دعوة من صديق (اختياري — تاخدوا ختم هدية!)</label><input id="mRef" class="num" placeholder="مثال: FOX-4521AB" style="text-transform:uppercase" /></div>
+                <button class="btn btn-gold" style="width:100%;padding:12px;font-size:14.5px" type="submit" id="joinBtn">استخراج كارت الولاء الآن</button>
+              </form>
             </div>
 
-            <div class="stamps-row" id="stampsRow"></div>
+            <!-- Active VIP Metallic Pass -->
+            <div id="memberCardBox" style="display:none">
+              <div class="vip-pass">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+                  <div>
+                    <div style="font-size:11px;color:var(--gold-bright);font-weight:800;letter-spacing:.1em">GENTLEMAN VIP PASS</div>
+                    <h2 style="font-size:21px;margin-top:2px" id="cardShopName">صالون البرنس VIP</h2>
+                  </div>
+                  <span class="num" style="background:rgba(212,175,55,.18);border:1px solid rgba(212,175,55,.5);color:var(--gold-bright);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:800" id="cardCounter">0 / 5</span>
+                </div>
 
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)">
-              <div style="flex:1;min-width:170px">
-                <div style="font-size:11.5px;color:#94A3B8">صاحب الكارت</div>
-                <strong style="font-size:16px;display:block" id="cardMemberName">—</strong>
-                <div class="num" style="font-size:12.5px;color:#CBD5E1;margin-bottom:8px" id="cardMemberPhone">—</div>
-                <div style="font-size:12px;color:#6EE7B7;font-weight:700" id="cardRewardLabel">المكافأة: حلاقة مجانية</div>
+                <div class="stamps-row" id="stampsRow"></div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:14px;border-top:1px solid rgba(212,175,55,.22)">
+                  <div style="flex:1;min-width:170px">
+                    <div style="font-size:11px;color:#A1A1AA">حامل الكارت</div>
+                    <strong style="font-size:17px;display:block" id="cardMemberName">—</strong>
+                    <div class="num" style="font-size:12.5px;color:#D4D4D8;margin-bottom:8px" id="cardMemberPhone">—</div>
+                    <div style="font-size:12.5px;color:#6EE7B7;font-weight:700" id="cardRewardLabel">—</div>
+                  </div>
+                  <div class="qr-card">
+                    <img id="cardQrImg" width="118" height="118" alt="QR Code" />
+                    <span class="num" style="font-size:10.5px;font-weight:800" id="cardQrCodeTxt">FOX-QR</span>
+                  </div>
+                </div>
               </div>
-              <div class="qr-box">
-                <img id="cardQrImg" width="116" height="116" alt="QR Code" />
-                <span class="num" style="font-size:10.5px;font-weight:800" id="cardQrCodeTxt">FOX-QR</span>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+                <button class="btn btn-gold" onclick="refreshMyCard()">تحديث الأختام الآن</button>
+                <button class="btn btn-ghost" onclick="switchMember()">تبديل الحساب</button>
               </div>
             </div>
           </div>
 
-          <!-- Actions: Refresh Stamps, Referral Share, Google Maps Review -->
+          <!-- Right Column: Referral, Google Maps Booster & Quick Actions -->
+          <div>
+            <div class="card">
+              <h3 class="sec-title">هات صاحبك واكسب ختم هدية فوراً</h3>
+              <p class="sec-sub">ابعت كود الدعوة بتاعك لأي صاحبك — أول ما يسجل بيه، إنت وهو بتاخدوا ختم هدية أوتوماتيك!</p>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:12px 14px;margin-bottom:12px">
+                <span style="font-size:12.5px;color:var(--muted)">كود الدعوة:</span>
+                <strong class="num" style="font-size:16px;color:var(--gold-bright)" id="myRefCode">سجّل أولاً</strong>
+              </div>
+              <button class="btn btn-wa" style="width:100%;margin-bottom:10px" type="button" onclick="shareReferral()">مشاركة كود الدعوة عبر واتساب</button>
+              <a id="gmapsBtn" class="btn btn-ghost" style="width:100%" target="_blank" href="#">قيّم الصالون 5 نجوم على خرائط Google</a>
+            </div>
+
+            <div class="card">
+              <h3 class="sec-title">حجوزاتي القادمة</h3>
+              <div id="myBookingsList" style="font-size:13px;color:var(--muted)">لا توجد حجوزات مسجلة حالياً — اضغط «احجز ميعاد» لاختيار وقتك بدون انتظار.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: MOBILE APPOINTMENT BOOKING (7-DAY STRIP + BARBER CARDS + ADDONS) -->
+      <section id="view-book" style="display:none">
+        <div id="bookProLock" class="card" style="display:none;text-align:center;padding:30px">
+          <h3>ميزة حجز المواعيد متاحة في باقة Pro</h3>
+          <p class="sec-sub">هذا الصالون مشترك حالياً في باقة كارت الولاء (Starter) فقط.</p>
+        </div>
+
+        <div id="bookFormWrap" class="grid-2">
           <div class="card">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
-              <button class="btn btn-primary" type="button" onclick="refreshMyCard()">تحديث الأختام الآن</button>
-              <button class="btn btn-ghost" type="button" onclick="switchMember()">تغيير الرقم</button>
-            </div>
+            <h2 class="sec-title">1. اختر الحلاق المفضل</h2>
+            <p class="sec-sub">نخبة محترفي الحلاقة والعناية الرجالية</p>
+            <div class="barber-row" id="barberCardsRow"></div>
 
-            <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px">
-              <div style="font-size:12.5px;font-weight:700;margin-bottom:4px">هات صاحبك واكسب ختم هدية فوراً</div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-                <span style="font-size:12px;color:var(--muted)">كود الدعوة الخاص بك: <strong class="num" style="color:var(--accent)" id="myRefCode">—</strong></span>
-                <button class="btn btn-wa" style="padding:5px 11px;font-size:12px" type="button" onclick="shareReferral()">مشاركة واتساب</button>
+            <h2 class="sec-title" style="margin-top:8px">2. اختر الخدمة أو باقة العريس</h2>
+            <div id="svcPickList" style="margin-top:10px"></div>
+
+            <h3 style="font-size:13.5px;margin-top:12px;margin-bottom:4px">إضافات سريعة (اختياري):</h3>
+            <div class="addon-row" id="addonsRow">
+              <button type="button" class="addon-chip" data-price="40" data-name="ماسك فحم">+ ماسك فحم (40 ج.م)</button>
+              <button type="button" class="addon-chip" data-price="30" data-name="فوطة ساخنة">+ فوطة ساخنة (30 ج.م)</button>
+              <button type="button" class="addon-chip" data-price="80" data-name="تنظيف بشرة بخار">+ تنظيف بشرة (80 ج.م)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <form id="bookForm">
+              <h2 class="sec-title">3. اختر اليوم والوقت المتاح</h2>
+              <p class="sec-sub">المواعيد المحجوزة تختفي تلقائياً لمنع التداخل</p>
+              <div class="date-strip" id="dateStrip"></div>
+              <div class="slots-grid" id="slotsGrid"></div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <div class="field"><label>اسمك *</label><input id="bkName" required placeholder="اسمك" /></div>
+                <div class="field"><label>رقم الواتساب *</label><input id="bkPhone" class="num" required maxlength="11" placeholder="01xxxxxxxxx" /></div>
               </div>
-            </div>
+              <div class="field"><label>ملاحظة أو اسم القصة المختارة (اختياري)</label><input id="bkNote" placeholder="مثال: Mid Skin Fade + تحديد دقن" /></div>
 
-            <a id="gmapsBtn" class="btn btn-ghost" style="width:100%" target="_blank" href="#">قيّم الصالون 5 نجوم على Google Maps</a>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:12px">
+                <span style="font-weight:700;font-size:13.5px">الإجمالي التقديري:</span>
+                <strong class="num" style="font-size:20px;color:var(--gold-bright)" id="bkTotalLabel">120 ج.م</strong>
+              </div>
+              <button class="btn btn-gold" style="width:100%;padding:12px;font-size:14.5px" type="submit" id="bkSubmitBtn">تأكيد الحجز الفوري</button>
+            </form>
+            <div id="bkSuccessBox" style="display:none;text-align:center;padding:18px 6px"></div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 2: MOBILE APPOINTMENT BOOKING -->
-      <section id="paneBook" style="display:none">
-        <div id="bookProLock" class="card" style="display:none;text-align:center;padding:28px">
-          <h3 style="margin-bottom:6px">ميزة حجز المواعيد متاحة في باقة Pro</h3>
-          <p style="font-size:13px;color:var(--muted)">هذا الصالون مشترك حالياً في باقة كارت الولاء (Starter) فقط.</p>
+      <!-- VIEW 3: STYLE LOOKBOOK GALLERY -->
+      <section id="view-styles" style="display:none">
+        <div style="margin-bottom:16px">
+          <h2 class="sec-title">كتالوج أحدث القصّات والستايلات (2026)</h2>
+          <p class="sec-sub">اعجبك ستايل؟ اضغط «احجز نفس القصة» وهيتبعت تلقائياً للحلاق في حجزك!</p>
         </div>
-
-        <div id="bookFormWrap" class="card">
-          <h2 style="font-size:18px;margin-bottom:4px">احجز ميعادك بدون انتظار</h2>
-          <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px">اختر الخدمة، الحلاق المفضل، والوقت المناسب — يمنع التداخل تلقائياً.</p>
-
-          <form id="bookForm">
-            <div class="field">
-              <label>1. اختر الخدمة أو الباقة *</label>
-              <div id="svcPickList"></div>
+        <div class="look-grid">
+          <article class="look-card">
+            <img src="./assets/style-fade.jpg" alt="Skin Fade" />
+            <div class="look-body">
+              <strong style="display:block;font-size:15px;margin-bottom:3px">Mid / High Skin Fade</strong>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:10px">تدريج ناعم احترافي مع تنسيق علوي عصري</p>
+              <button class="btn btn-gold" style="width:100%" onclick="bookStyle('Mid Skin Fade')">احجز نفس القصة</button>
             </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-              <div class="field"><label>2. اختر الحلاق *</label><select id="bkBarber"></select></div>
-              <div class="field"><label>3. اليوم *</label><input id="bkDate" type="date" required /></div>
+          </article>
+          <article class="look-card">
+            <img src="./assets/style-beard.jpg" alt="Beard Sculpt" />
+            <div class="look-body">
+              <strong style="display:block;font-size:15px;margin-bottom:3px">نحت وتحديد دقن + فوطة ساخنة</strong>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:10px">تحديد دقيق بالموس مع زيت ترطيب طبيعي</p>
+              <button class="btn btn-gold" style="width:100%" onclick="bookStyle('نحت وتحديد دقن + فوطة ساخنة')">احجز نفس الستايل</button>
             </div>
-
-            <div class="field">
-              <label>4. اختر الوقت المتاح (كل 30 دقيقة) *</label>
-              <div class="slots-grid" id="slotsGrid"></div>
+          </article>
+          <article class="look-card">
+            <img src="./assets/style-classic.jpg" alt="Classic Gentleman" />
+            <div class="look-body">
+              <strong style="display:block;font-size:15px;margin-bottom:3px">Classic Gentleman Cut</strong>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:10px">قصة كلاسيكية أنيقة لرجال الأعمال والمناسبات</p>
+              <button class="btn btn-gold" style="width:100%" onclick="bookStyle('Classic Gentleman Cut')">احجز نفس القصة</button>
             </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-              <div class="field"><label>اسمك *</label><input id="bkName" required placeholder="اسمك" /></div>
-              <div class="field"><label>رقم الواتساب *</label><input id="bkPhone" class="num" required maxlength="11" placeholder="01xxxxxxxxx" /></div>
+          </article>
+          <article class="look-card">
+            <img src="./assets/style-groom.jpg" alt="Groom VIP" />
+            <div class="look-body">
+              <strong style="display:block;font-size:15px;margin-bottom:3px">باقة تجهيز العريس VIP</strong>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:10px">شعر + دقن + تنظيف بشرة كامل + ماسك ذهبي</p>
+              <button class="btn btn-gold" style="width:100%" onclick="bookStyle('باقة تجهيز العريس VIP')">احجز باقة العريس</button>
             </div>
-
-            <button class="btn btn-primary" style="width:100%;padding:12px;font-size:14.5px" type="submit" id="bkSubmitBtn">تأكيد الحجز الآن</button>
-          </form>
-          <div id="bkSuccessBox" style="display:none;text-align:center;padding:18px 6px"></div>
+          </article>
         </div>
       </section>
 
-      <!-- Demo Niche Switcher + Powered by FOX Agency Viral Footer -->
-      <div style="text-align:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)">
-        <div style="margin-bottom:8px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-          <a class="btn btn-ghost" style="padding:4px 10px;font-size:11.5px" href="./index.html?shop=el-prince-barber">ديمو صالون حلاقة</a>
+      <!-- VIEW 4: OFFERS & GROOMING SHOP -->
+      <section id="view-offers" style="display:none">
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="sec-title">العروض والخصومات الحصرية</h2>
+            <div style="background:var(--gold-soft);border:1px solid rgba(212,175,55,.4);border-radius:12px;padding:14px;margin-bottom:10px">
+              <strong style="color:var(--gold-bright);display:block;margin-bottom:3px">هدية عيد ميلادك (-20%)</strong>
+              <span style="font-size:12.5px;color:var(--muted)">خصم تلقائي 20% على أي حلاقة أو باقة خلال أسبوع عيد ميلادك!</span>
+            </div>
+            <div style="background:var(--trust-soft);border:1px solid rgba(16,185,129,.35);border-radius:12px;padding:14px">
+              <strong style="color:var(--trust);display:block;margin-bottom:3px">كارت الولاء الذهبي (5 أختام = مجاناً)</strong>
+              <span style="font-size:12.5px;color:var(--muted)">مع كل زيارة يمسح الحلاق كودك وتقرب خطوة من حلاقتك المجانية.</span>
+            </div>
+          </div>
+          <div class="card">
+            <h2 class="sec-title">منتجات العناية المتوفرة بالصالون</h2>
+            <p class="sec-sub">اطلبها مع حجزك أو احجزها للاستلام في زيارتك الجاية</p>
+            <div class="svc-item" onclick="bookStyle('حجز منتج: واكس مطفي أصلي (180 ج.م)')"><div><strong>واكس شعر مطفي Matte Clay</strong><div style="font-size:11.5px;color:var(--muted)">ثبات قوي بدون لمعة</div></div><strong class="num" style="color:var(--gold-bright)">180 ج.م</strong></div>
+            <div class="svc-item" onclick="bookStyle('حجز منتج: زيت أرجان للدقن (220 ج.م)')"><div><strong>زيت أرجان طبيعي للدقن</strong><div style="font-size:11.5px;color:var(--muted)">تنعيم وتغذية ورائحة فاخرة</div></div><strong class="num" style="color:var(--gold-bright)">220 ج.م</strong></div>
+            <div class="svc-item" onclick="bookStyle('حجز منتج: باودر فوليوم للشعر (160 ج.م)')"><div><strong>باودر فوليوم وتكثيف فوري</strong><div style="font-size:11.5px;color:var(--muted)">مناسب لقصّات الـ Fade والـ Crop</div></div><strong class="num" style="color:var(--gold-bright)">160 ج.م</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <div style="text-align:center;margin-top:26px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)">
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px">
+          <a class="btn btn-ghost" style="padding:4px 10px;font-size:11.5px" href="./index.html?shop=el-prince-barber">ديمو صالون البرنس</a>
           <a class="btn btn-ghost" style="padding:4px 10px;font-size:11.5px" href="./index.html?shop=roast-cafe">ديمو كافيه</a>
           <a class="btn btn-ghost" style="padding:4px 10px;font-size:11.5px" href="./master.html">لوحة السوبر أدمن</a>
         </div>
-        <div>Powered by <a href="https://seka74.github.io/fox-agency/" target="_blank" style="color:var(--accent);font-weight:800;text-decoration:none">FOX Agency</a> • عايز نظام زي ده لمحلك؟ واتساب <strong class="num">01558565832</strong></div>
+        Powered by <a href="https://seka74.github.io/fox-agency/" target="_blank" style="color:var(--gold-bright);font-weight:800;text-decoration:none">FOX Agency</a> • لطلب التطبيق لصالونك: <strong class="num">01558565832</strong>
       </div>
     </div>
   </main>
 
+  <!-- MOBILE NATIVE BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="bnav-btn active" data-view="home" onclick="switchView('home')">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span>الكارت</span>
+    </button>
+    <button class="bnav-btn" data-view="book" onclick="switchView('book')">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>احجز</span>
+    </button>
+    <button class="bnav-btn" data-view="styles" onclick="switchView('styles')">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg>
+      <span>القصّات</span>
+    </button>
+    <button class="bnav-btn" data-view="offers" onclick="switchView('offers')">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <span>العروض</span>
+    </button>
+  </nav>
+
+  <!-- iOS / Manual Install Guide Modal -->
+  <div class="modal-bg" id="iosInstallModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="font-size:17px">تثبيت التطبيق على جهازك</h3>
+        <button class="btn btn-ghost" style="padding:4px 10px" onclick="document.getElementById('iosInstallModal').classList.remove('open')">إغلاق</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px">لتثبيت التطبيق كأيقونة على شاشة موبايلك أو الكمبيوتر:</p>
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:13px;margin-bottom:10px">
+        <strong>على الأيفون (Safari):</strong> اضغط على أيقونة المشاركة (Share) بالأسفل ثم اختر <strong>«إضافة إلى الشاشة الرئيسية — Add to Home Screen»</strong>.
+      </div>
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:13px">
+        <strong>على الأندرويد والكمبيوتر (Chrome / Edge):</strong> اضغط قائمة المتصفح (⋮) واختر <strong>«تثبيت التطبيق — Install App»</strong>.
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
-  <script src="./js/club-cloud.js?v=1.0"></script>
-  <script src="./js/customer.js?v=1.0"></script>
+  <script src="./js/pwa-install.js?v=2.0"></script>
+  <script src="./js/club-cloud.js?v=2.0"></script>
+  <script src="./js/customer.js?v=2.0"></script>
 </body>
 </html>
