@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#09090B" />
+  <meta name="theme-color" content="#0D0F12" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>تطبيق إدارة الصالون — FOX Barber Pro v3.0</title>
+  <title>تطبيق إدارة الصالون — FOX Barber Pro</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./assets/fox-logo.jpg" />
   <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg" />
-  <link rel="stylesheet" href="./css/barber-app.css?v=3.0" />
+  <link rel="stylesheet" href="./css/barber-app.css?v=4.0" />
 </head>
 <body>
   <!-- Subtle Floating Barbershop Background Icons -->
@@ -37,10 +37,10 @@
         <button class="dnav-btn" data-tab="radar" onclick="goTab('radar')">الرادار و200 ج.م</button>
       </nav>
 
-      <div style="display:flex;gap:7px;align-items:center">
-        <button class="btn-install pwa-install-trigger" type="button" onclick="FOX_INSTALL_PWA()">تثبيت تطبيق الحلاق</button>
-        <a class="btn btn-ghost" style="padding:7px 11px;font-size:12px" id="btnStandee" href="./standee.html" target="_blank">استاند QR</a>
-        <a class="btn btn-ghost" style="padding:7px 11px;font-size:12px" id="btnTv" href="./tv.html" target="_blank">شاشة TV</a>
+      <div class="header-actions">
+        <button class="btn-install pwa-install-trigger" type="button" onclick="FOX_INSTALL_PWA()">تثبيت</button>
+        <a class="btn btn-ghost hide-mob" style="min-height:36px;padding:6px 11px;font-size:12px" id="btnStandee" href="./standee.html" target="_blank">استاند QR</a>
+        <a class="btn btn-ghost hide-mob" style="min-height:36px;padding:6px 11px;font-size:12px" id="btnTv" href="./tv.html" target="_blank">شاشة TV</a>
       </div>
     </div>
   </header>
@@ -158,10 +158,10 @@
             </div>
             <div class="field"><label>لون ثيم التطبيق</label>
               <select id="setAccent">
-                <option value="#D4AF37">ذهبي ملكي (Gold)</option>
-                <option value="#F97316">برتقالي عصري (FOX Orange)</option>
-                <option value="#10B981">زمردي فاخر (Emerald)</option>
+                <option value="#C6A46C">شامبين ملكي هادئ (Champagne)</option>
                 <option value="#CBD5E1">فضي بلاتيني (Platinum)</option>
+                <option value="#34D399">زمردي هادئ (Emerald)</option>
+                <option value="#60A5FA">أزرق كلاسيكي (Steel Blue)</option>
               </select>
             </div>
             <div style="grid-column:1/-1"><button class="btn btn-gold" type="submit">حفظ إعدادات الصالون وتحديث التطبيق فوراً</button></div>
@@ -226,8 +226,8 @@
   </div>
 
   <div class="toast" id="toast"></div>
-  <script src="./js/pwa-install.js?v=3.0"></script>
-  <script src="./js/club-cloud.js?v=3.0"></script>
+  <script src="./js/pwa-install.js?v=4.0"></script>
+  <script src="./js/club-cloud.js?v=4.0"></script>
   <script>
     const API = window.FOX_CLUB;
     const $ = id => document.getElementById(id);
